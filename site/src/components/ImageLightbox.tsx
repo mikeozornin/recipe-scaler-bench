@@ -20,13 +20,20 @@ function RetinaImage({
   /** For lightbox overlay: also cap by viewport */
   fitViewport?: boolean;
 }) {
-  const style: CSSProperties = {
-    width: item.width ? item.width / 2 : 'auto',
-    maxWidth: '100%',
-    height: 'auto',
-    maxHeight: fitViewport ? '90vh' : undefined,
-    objectFit: 'contain',
-  };
+  // No object-fit: Safari mis-scales very tall images under `contain`, so the box
+  // itself carries the aspect ratio and the bitmap fills it.
+  const hasSize = item.width > 0 && item.height > 0;
+  const ratio = hasSize ? item.width / item.height : 0;
+  const style: CSSProperties = hasSize
+    ? {
+        width: fitViewport
+          ? `min(${item.width / 2}px, 100%, calc(90vh * ${ratio}))`
+          : item.width / 2,
+        maxWidth: '100%',
+        height: 'auto',
+        aspectRatio: `${item.width} / ${item.height}`,
+      }
+    : { maxWidth: '100%', height: 'auto', maxHeight: fitViewport ? '90vh' : undefined };
 
   return (
     <img
