@@ -2834,6 +2834,29 @@
     }
   },
   {
+    "id": "paper-pi-glm-5-4-high",
+    "tool": "paper",
+    "agent": "Pi",
+    "model": "GLM 5.4",
+    "reasoning": "high",
+    "skills": [],
+    "runDate": "2026-11-23",
+    "time": null,
+    "tokens": "44.87M",
+    "cost": "$14.64",
+    "tier": "fancy",
+    "comment": {
+      "ru": "Если честно, не верится, что это та же модель, только с другим ризонингом, слишком различаются результаты",
+      "en": "Honestly, it's hard to believe this is the same model, just with different reasoning — the results differ too much"
+    },
+    "images": {
+      "all": "paper__pi__glm-5.4-high__all@2x.png",
+      "desktop": "paper__pi__glm-5.4-high__desktop@2x.png",
+      "mobile": "paper__pi__glm-5.4-high__mobile@2x.png",
+      "promo": "paper__pi__glm-5.4-high__promo@2x.png"
+    }
+  },
+  {
     "id": "paper-opencode-gigachat4-708b-a41b-high",
     "tool": "paper",
     "agent": "OpenCode",
