@@ -3018,5 +3018,28 @@
       "mobile": "html__pi__gigachat4-708b-a41b__mobile@2x.png",
       "promo": "html__pi__gigachat4-708b-a41b__promo@2x.png"
     }
+  },
+  {
+    "id": "paper-qoder-hungerg-max",
+    "tool": "paper",
+    "agent": "Qoder",
+    "model": "HungerG Max",
+    "reasoning": null,
+    "skills": [],
+    "runDate": "2026-11-29",
+    "time": "25 min 43 s",
+    "tokens": null,
+    "cost": "174.86 credits",
+    "tier": "mid",
+    "comment": {
+      "ru": "Для стелс-модели в целом неплохо, по скорости изначального ответа модель не очень большая, в начале очень бодро отвечала",
+      "en": "Pretty good overall for a stealth model. The initial response speed suggests it isn't a very large model; it was very brisk at the start."
+    },
+    "images": {
+      "all": "paper__qoder__hungerg-max__all@2x.png",
+      "desktop": "paper__qoder__hungerg-max__desktop@2x.png",
+      "mobile": "paper__qoder__hungerg-max__mobile@2x.png",
+      "promo": "paper__qoder__hungerg-max__promo@2x.png"
+    }
   }
 ]
