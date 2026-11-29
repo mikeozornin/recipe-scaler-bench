@@ -3029,11 +3029,11 @@
     "runDate": "2026-11-29",
     "time": "25 min 43 s",
     "tokens": null,
-    "cost": "174.86 credits",
+    "cost": "175 credits",
     "tier": "mid",
     "comment": {
-      "ru": "Для стелс-модели в целом неплохо, по скорости изначального ответа модель не очень большая, в начале очень бодро отвечала",
-      "en": "Pretty good overall for a stealth model. The initial response speed suggests it isn't a very large model; it was very brisk at the start."
+      "ru": "Для стелс-модели в целом неплохо, по скорости изначального ответа модель не очень большая, в начале очень бодро отвечала. 175 кредитов — это около 9% недельной квоты тарифа за $20.",
+      "en": "Pretty good overall for a stealth model. The initial response speed suggests it isn't a very large model; it was very brisk at the start. 175 credits is about 9% of the weekly quota on the $20 plan."
     },
     "images": {
       "all": "paper__qoder__hungerg-max__all@2x.png",
