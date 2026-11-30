@@ -516,3 +516,15 @@ html[data-theme-resolved="dark"] .tier-fancy { background: oklch(0.32 0.06 145);
 html[data-theme-resolved="dark"] .tier-mid { background: oklch(0.32 0.05 250); color: oklch(0.9 0.05 250); }
 html[data-theme-resolved="dark"] .tier-weak { background: oklch(0.32 0.05 70); color: oklch(0.9 0.05 70); }
 html[data-theme-resolved="dark"] .tier-failed_tools { background: oklch(0.32 0.06 25); color: oklch(0.9 0.05 25); }
+
+/* Run page: lab › family › model breadcrumbs */
+.run-crumbs .crumb-link {
+  color: oklch(var(--muted-foreground));
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.run-crumbs .crumb-link:hover {
+  color: oklch(var(--foreground));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

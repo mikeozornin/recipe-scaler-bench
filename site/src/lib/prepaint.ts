@@ -4,6 +4,7 @@ import { compareRuns, SKILL_NONE } from './filter';
 import { normalizeSearchString } from './search';
 import { PREFS_STORAGE_KEY } from './prefs';
 import { runLabel, TIER_ORDER } from './runs';
+import { GROUP_KINDS, groupOptions, modelGroups } from './model-groups';
 
 const SORT_KEYS: SortKey[] = [
   'cost-desc',
@@ -46,6 +47,9 @@ export function explorerPrepaintScript(
   const data = {
     ids: runs.map((r) => r.id),
     skills: runs.map((r) => r.skills),
+    groups: runs.map((r) => modelGroups(r.model)),
+    groupKinds: GROUP_KINDS,
+    groupOptions: Object.fromEntries(GROUP_KINDS.map((k) => [k, groupOptions(runs, k)])),
     tiers: runs.map((r) => r.tier),
     hay: runs.map((r) =>
       normalizeSearchString(`${r.agent} ${runLabel(r)} ${r.comment.ru} ${r.comment.en}`),
@@ -97,7 +101,12 @@ export function explorerPrepaintScript(
   if (D.validTiers.indexOf(tier) < 0) tier = 'all';
   var sortRaw = params.get('sort');
   var sort = isSort(sortRaw) ? sortRaw : prefsSort;
-  var tokens = tokenize(params.get('q') || '');
+  var qRaw = params.get('q') || '';
+  var tokens = tokenize(qRaw);
+  var groupSel = {};
+  D.groupKinds.forEach(function (k) {
+    groupSel[k] = (params.get(k) || '').split(',').filter(Boolean);
+  });
 
   function matchesSkills(runSkills) {
     if (!skills.length) return true;
@@ -110,6 +119,9 @@ export function explorerPrepaintScript(
   for (var i = 0; i < D.ids.length; i++) {
     var ok =
       matchesSkills(D.skills[i]) &&
+      D.groupKinds.every(function (k) {
+        return !groupSel[k].length || groupSel[k].indexOf(D.groups[i][k]) >= 0;
+      }) &&
       (tier === 'all' || D.tiers[i] === tier) &&
       tokens.every(function (t) { return D.hay[i].indexOf(t) >= 0; });
     if (ok) visible.push(i);
@@ -133,23 +145,27 @@ export function explorerPrepaintScript(
     css.push('.rsb-results{display:none!important}.rsb-empty{display:block!important}');
   }
 
-  function selectLabel(name, value, options) {
-    var shown = options.indexOf(value) >= 0 ? value : options[0];
+  // Filter pipes: the static HTML has every pipe hidden and empty.
+  function showPipe(name, selected, options) {
+    var shown = options.filter(function (s) { return selected.indexOf(s) >= 0; });
     var root = '[data-select-name=' + attr(name) + '] ';
     css.push(root + '[data-opt]{display:none!important}');
-    css.push(root + '[data-opt=' + attr(shown) + ']{display:inline!important}');
+    shown.forEach(function (s, pos) {
+      var sel = root + '[data-opt=' + attr(s) + ']';
+      css.push(sel + '{display:inline!important}');
+      css.push(sel + '::before{content:' + (pos ? '", "' : 'none') + '!important}');
+    });
+    if (shown.length) css.push('[data-pipe=' + attr(name) + ']{display:flex!important}');
+    return shown.length > 0;
   }
-  // Multi-select: show every selected option, ", " before all but the first.
-  var shownSkills = D.skillOptions.filter(function (s) { return skills.indexOf(s) >= 0; });
-  var skillsRoot = '[data-select-name="skills"] ';
-  css.push(skillsRoot + '[data-opt]{display:none!important}');
-  if (!shownSkills.length) css.push(skillsRoot + '[data-opt=""]{display:inline!important}');
-  shownSkills.forEach(function (s, pos) {
-    var sel = skillsRoot + '[data-opt=' + attr(s) + ']';
-    css.push(sel + '{display:inline!important}');
-    css.push(sel + '::before{content:' + (pos ? '", "' : 'none') + '!important}');
+  var onBar = 0;
+  if (showPipe('skills', skills, D.skillOptions)) onBar++;
+  D.groupKinds.forEach(function (k) {
+    if (showPipe(k, groupSel[k], D.groupOptions[k])) onBar++;
   });
-  selectLabel('tier', tier, D.tierOptions);
+  showPipe('tier', tier === 'all' ? [] : [tier], D.tierOptions);
+  if (onBar === D.groupKinds.length + 1) css.push('[data-filter-add]{display:none!important}');
+  if (onBar || tier !== 'all' || qRaw.trim()) css.push('[data-filter-reset]{display:inline-block!important}');
 
   var style = document.createElement('style');
   style.id = D.styleId;

@@ -3,12 +3,17 @@ import type { SortKey } from './prefs';
 import { modelReleaseTimestamp } from './model-release';
 import { runHref, runLabel, runs, TIER_ORDER } from './runs';
 import { matchesAllTokens, tokenizeQuery } from './search';
+import { GROUP_KINDS, groupKey } from './model-groups';
 
 export type NavLink = { href: string; label: string } | null;
 
 export type RunFilter = {
   /** Selected skill options (SKILL_NONE or skill names); empty = all runs */
   skills: string[];
+  /** Selected labs / families / models (see model-groups.ts); empty = all runs */
+  lab: string[];
+  family: string[];
+  model: string[];
   /** 'all' or a valid QualityTier */
   tier: 'all' | QualityTier;
   /** Raw search query string (pre-tokenization) */
@@ -19,6 +24,9 @@ export type RunFilter = {
 
 export const DEFAULT_FILTER: RunFilter = {
   skills: [],
+  lab: [],
+  family: [],
+  model: [],
   tier: 'all',
   q: '',
   sort: 'tier-good',
@@ -138,6 +146,10 @@ export function filterAndSortRuns(list: Run[], filter: RunFilter, locale: Locale
   const tokens = tokenizeQuery(filter.q);
   const filtered = list.filter((r) => {
     if (!matchesSkills(r, filter.skills)) return false;
+    // OR inside one group filter, AND between filters.
+    for (const kind of GROUP_KINDS) {
+      if (filter[kind].length && !filter[kind].includes(groupKey(r, kind))) return false;
+    }
     if (filter.tier !== 'all' && r.tier !== filter.tier) return false;
     if (!tokens.length) return true;
     const hay = `${r.agent} ${runLabel(r)} ${r.comment.ru} ${r.comment.en}`;
@@ -162,6 +174,7 @@ export function adjacentInList(
 export function isDefaultFilter(filter: RunFilter): boolean {
   return (
     filter.skills.length === 0 &&
+    GROUP_KINDS.every((kind) => filter[kind].length === 0) &&
     filter.tier === DEFAULT_FILTER.tier &&
     filter.q === DEFAULT_FILTER.q &&
     filter.sort === DEFAULT_FILTER.sort
@@ -172,6 +185,7 @@ export function isDefaultFilter(filter: RunFilter): boolean {
 export function filterToQuery(filter: RunFilter): string {
   const params = new URLSearchParams();
   params.set('skills', filter.skills.join(','));
+  for (const kind of GROUP_KINDS) if (filter[kind].length) params.set(kind, filter[kind].join(','));
   params.set('tier', filter.tier);
   params.set('q', filter.q);
   params.set('sort', filter.sort);
@@ -192,8 +206,12 @@ export function queryToFilter(params: URLSearchParams, fallbackSort: SortKey): R
     ? (sortRaw as SortKey)
     : fallbackSort;
 
+  const list = (key: string) => (params.get(key) ?? '').split(',').filter(Boolean);
   return {
     skills,
+    lab: list('lab'),
+    family: list('family'),
+    model: list('model'),
     tier: tier && tier in VALID_TIERS ? (tier as QualityTier) : 'all',
     q,
     sort,

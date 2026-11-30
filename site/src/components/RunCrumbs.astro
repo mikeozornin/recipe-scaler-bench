@@ -1,0 +1,35 @@
+---
+import type { Locale, Run } from '../lib/types';
+import { homeHref, runs } from '../lib/runs';
+import { runGroupCrumbs, type GroupKind } from '../lib/model-groups';
+import { t } from '../lib/i18n';
+
+interface Props {
+  run: Run;
+  locale: Locale;
+  base: string;
+}
+
+const { run, locale, base } = Astro.props;
+const m = t(locale);
+const home = homeHref(locale, base);
+const kindLabel: Record<GroupKind, string> = { lab: m.filterLab, family: m.filterFamily, model: m.filterModel };
+// Each crumb opens the results list with only that group filter set.
+const crumbs = runGroupCrumbs(run, runs).map(({ kind, key }) => ({
+  key,
+  href: `${home}?${new URLSearchParams({ [kind]: key }).toString()}`,
+  title: `${kindLabel[kind]}: ${m.crumbHint}`,
+}));
+---
+
+<nav class="run-crumbs text-sm" aria-label={m.crumbsAria}>
+  <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[oklch(var(--muted-foreground))]">
+    <li><a class="crumb-link" href={home}>{m.crumbAll}</a></li>
+    {crumbs.map((c) => (
+      <li class="flex items-center gap-1.5">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 opacity-60"><path d="m9 18 6-6-6-6"/></svg>
+        <a class="crumb-link" href={c.href} title={c.title}>{c.key}</a>
+      </li>
+    ))}
+  </ol>
+</nav>

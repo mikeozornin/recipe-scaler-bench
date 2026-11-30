@@ -2,6 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { ImageLightbox } from '../../../components/ImageLightbox';
 import RunNav from '../../../components/RunNav.astro';
+import RunCrumbs from '../../../components/RunCrumbs.astro';
 import {
   formatModelReleaseDate,
   fullImagePath,
@@ -64,6 +65,7 @@ const runDate = formatModelReleaseDate(run.model, locale);
       nextAria={m.next}
       fallbackSort={getPrefs().sort}
     />
+    <RunCrumbs run={run} locale={locale} base={base} />
     <h1 class="text-3xl font-bold tracking-tight">
       {runLabel(run)} ({run.agent})
     </h1>

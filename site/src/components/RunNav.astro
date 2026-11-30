@@ -8,6 +8,7 @@ import {
   queryToFilter,
 } from '../lib/filter';
 import { getModelReleaseDate } from '../lib/model-release';
+import { modelGroups } from '../lib/model-groups';
 import { runHref, runLabel, runs } from '../lib/runs';
 
 type Link = { href: string; label: string } | null;
@@ -51,6 +52,7 @@ const runData = runs.map((r) => ({
   cost: r.cost,
   tool: r.tool,
   comment: { ru: r.comment.ru, en: r.comment.en },
+  groups: modelGroups(r.model),
 }));
 const runDataJson = JSON.stringify(runData);
 const localeJson = JSON.stringify(locale);
@@ -91,6 +93,7 @@ const baseJson = JSON.stringify(base);
 <script is:inline>
   (function () {
     const TIER_ORDER = ['fancy', 'mid', 'weak', 'failed_tools', 'unknown'];
+    const GROUP_KINDS = ['lab', 'family', 'model'];
     const VALID_SORTS = { 'cost-desc': 1, 'cost-asc': 1, 'tier-good': 1, 'tier-bad': 1, 'date-desc': 1, 'date-asc': 1, 'alpha-asc': 1, 'alpha-desc': 1 };
 
     function modelReleaseTimestamp(iso) {
@@ -181,8 +184,12 @@ const baseJson = JSON.stringify(base);
       const q = params.get('q') || '';
       const sortRaw = params.get('sort');
       const sort = sortRaw && VALID_SORTS[sortRaw] ? sortRaw : fallbackSort;
+      function list(key) { return (params.get(key) || '').split(',').filter(Boolean); }
       return {
         skills: skills,
+        lab: list('lab'),
+        family: list('family'),
+        model: list('model'),
         tier: tier && TIER_ORDER.indexOf(tier) >= 0 ? tier : 'all',
         q: q,
         sort: sort,
@@ -192,6 +199,7 @@ const baseJson = JSON.stringify(base);
     function filterToQuery(filter) {
       const p = new URLSearchParams();
       p.set('skills', filter.skills.join(','));
+      GROUP_KINDS.forEach(function (k) { if (filter[k].length) p.set(k, filter[k].join(',')); });
       p.set('tier', filter.tier);
       p.set('q', filter.q);
       p.set('sort', filter.sort);
@@ -209,6 +217,8 @@ const baseJson = JSON.stringify(base);
       const tokens = tokenizeQuery(filter.q);
       const filtered = list.filter(function (r) {
         if (!matchesSkills(r, filter.skills)) return false;
+        // Mirrors lib/filter.ts: OR inside a group filter, AND between filters.
+        if (!GROUP_KINDS.every(function (k) { return !filter[k].length || filter[k].indexOf(r.groups[k]) >= 0; })) return false;
         if (filter.tier !== 'all' && r.tier !== filter.tier) return false;
         if (!tokens.length) return true;
         const hay = r.agent + ' ' + r.label + ' ' + ((r.comment && r.comment.ru) || '') + ' ' + ((r.comment && r.comment.en) || '');

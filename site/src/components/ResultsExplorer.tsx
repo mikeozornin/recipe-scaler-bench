@@ -1,5 +1,5 @@
 import { useDeferredValue, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpDown, Check, LayoutGrid, List } from 'lucide-react';
+import { ArrowUpDown, Check, LayoutGrid, List, Plus } from 'lucide-react';
 import type { Locale, QualityTier, Run } from '../lib/types';
 import { t } from '../lib/i18n';
 import { getPrefs, setPrefs, type SortKey, type ViewMode } from '../lib/prefs';
@@ -17,8 +17,8 @@ import { formatModelReleaseDate, primaryThumbFile, runLabel, TIER_ORDER, thumbIm
 import { highlightText, tokenizeQuery } from '../lib/search';
 import { PREPAINT_STYLE_ID } from '../lib/prepaint';
 import { cn } from '../lib/utils';
-import { MultiSelect } from './ui/MultiSelect';
-import { Select } from './ui/Select';
+import { FilterPipe, type PipeSection } from './ui/FilterPipe';
+import { groupOptions, groupOptionsByLab, type GroupKind } from '../lib/model-groups';
 
 export type ExplorerKpis = {
   runs: number;
@@ -93,6 +93,10 @@ function formatRunTitle(run: Run): string {
 
 const runLinkClass = 'run-link font-medium leading-snug';
 
+/** Filters added with «+»; «Качество» is always on the bar. */
+type AddableFilter = GroupKind | 'skills';
+const ADDABLE: AddableFilter[] = ['lab', 'family', 'model', 'skills'];
+
 const galleryGridClass =
   'rsb-gallery grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4';
 
@@ -107,6 +111,13 @@ export function ResultsExplorer({
   const [view, setView] = useState<ViewMode>('table');
   const [synced, setSynced] = useState(false);
   const [skills, setSkills] = useState(initialFilter.skills);
+  const [lab, setLab] = useState(initialFilter.lab);
+  const [family, setFamily] = useState(initialFilter.family);
+  const [model, setModel] = useState(initialFilter.model);
+  // Filters added with «+» but still empty stay on the bar until removed.
+  const [added, setAdded] = useState<AddableFilter[]>([]);
+  const [openPipe, setOpenPipe] = useState<string | null>(null);
+  const addRef = useRef<HTMLDivElement>(null);
   const [tier, setTier] = useState<'all' | QualityTier>(initialFilter.tier);
   const [sort, setSort] = useState<SortKey>(initialFilter.sort);
   const [sortOpen, setSortOpen] = useState(false);
@@ -124,6 +135,9 @@ export function ResultsExplorer({
     // URL is source of truth; prefs.sort only fills a missing sort param.
     const urlFilter = queryToFilter(new URLSearchParams(window.location.search), prefs.sort);
     setSkills(urlFilter.skills);
+    setLab(urlFilter.lab);
+    setFamily(urlFilter.family);
+    setModel(urlFilter.model);
     setTier(urlFilter.tier);
     setSort(urlFilter.sort);
     setQ(urlFilter.q);
@@ -154,14 +168,30 @@ export function ResultsExplorer({
   // referrer's link target.
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const qs = filterToQuery({ skills, tier, q: deferredQ, sort });
+    const qs = filterToQuery({ skills, lab, family, model, tier, q: deferredQ, sort });
     const { pathname, search, hash } = window.location;
     const nextUrl = `${pathname}${qs}${hash}`;
     const current = `${pathname}${search}${hash}`;
     if (nextUrl !== current) {
       window.history.replaceState(window.history.state, '', nextUrl);
     }
-  }, [skills, tier, deferredQ, sort]);
+  }, [skills, lab, family, model, tier, deferredQ, sort]);
+
+  useEffect(() => {
+    if (openPipe !== 'add') return;
+    const onDoc = (e: MouseEvent) => {
+      if (addRef.current && !addRef.current.contains(e.target as Node)) setOpenPipe(null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenPipe(null);
+    };
+    document.addEventListener('mousedown', onDoc);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDoc);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [openPipe]);
 
   useEffect(() => {
     const el = sentinelRef.current;
@@ -213,8 +243,8 @@ export function ResultsExplorer({
   }, [sortOpen]);
 
   const filter: RunFilter = useMemo(
-    () => ({ skills, tier, q: deferredQ, sort }),
-    [skills, tier, deferredQ, sort],
+    () => ({ skills, lab, family, model, tier, q: deferredQ, sort }),
+    [skills, lab, family, model, tier, deferredQ, sort],
   );
 
   const filtered = useMemo(
@@ -237,6 +267,50 @@ export function ResultsExplorer({
       })),
     [runs, m],
   );
+  const groupSections = useMemo(() => {
+    const toOpts = (vals: string[]) => vals.map((v) => ({ value: v, label: v }));
+    return {
+      lab: [{ options: toOpts(groupOptions(runs, 'lab')) }],
+      family: groupOptionsByLab(runs, 'family').map((g) => ({ caption: g.lab, options: toOpts(g.values) })),
+      model: groupOptionsByLab(runs, 'model').map((g) => ({ caption: g.lab, options: toOpts(g.values) })),
+    } satisfies Record<GroupKind, PipeSection[]>;
+  }, [runs]);
+  const filterValues: Record<AddableFilter, string[]> = { lab, family, model, skills };
+  const filterSetters: Record<AddableFilter, (v: string[]) => void> = {
+    lab: setLab,
+    family: setFamily,
+    model: setModel,
+    skills: setSkills,
+  };
+  const filterLabels: Record<AddableFilter, string> = {
+    lab: m.filterLab,
+    family: m.filterFamily,
+    model: m.filterModel,
+    skills: m.filterSkills,
+  };
+  const onBar = (f: AddableFilter) => added.includes(f) || filterValues[f].length > 0;
+  const notOnBar = ADDABLE.filter((f) => !onBar(f));
+  const isDirty =
+    q.trim() !== '' || tier !== 'all' || ADDABLE.some((f) => onBar(f));
+  const addFilter = (f: AddableFilter) => {
+    setAdded((prev) => (prev.includes(f) ? prev : [...prev, f]));
+    setOpenPipe(f);
+  };
+  const removeFilter = (f: AddableFilter) => {
+    setAdded((prev) => prev.filter((x) => x !== f));
+    filterSetters[f]([]);
+    setOpenPipe(null);
+  };
+  const resetFilters = () => {
+    setQ('');
+    setTier('all');
+    ADDABLE.forEach((f) => filterSetters[f]([]));
+    setAdded([]);
+    setOpenPipe(null);
+  };
+  const pipeOpenHandler = (id: string) => (open: boolean) =>
+    setOpenPipe((cur) => (open ? id : cur === id ? null : cur));
+
   const hasUnrated = useMemo(() => runs.some((r) => r.tier === 'unknown'), [runs]);
   const tierOptions = [
     { value: 'all', label: m.filterAll },
@@ -354,23 +428,77 @@ export function ResultsExplorer({
           placeholder={m.filterSearch}
           type="search"
         />
-        <MultiSelect
-          name="skills"
-          value={skills}
-          options={skillOptions}
-          onChange={setSkills}
-          emptyLabel={m.filterAll}
-          aria-label={m.filterSkills}
-          className="min-w-0 flex-[1_1_8rem] sm:flex-[0_1_auto] sm:w-auto sm:min-w-[11rem]"
-        />
-        <Select
+        <FilterPipe
           name="tier"
-          value={tier}
-          options={tierOptions}
-          onChange={(v) => setTier(v as typeof tier)}
-          aria-label={m.filterTier}
-          className="min-w-0 flex-[1_1_8rem] sm:flex-[0_1_auto] sm:w-auto sm:min-w-[11rem]"
+          label={m.filterTier}
+          sections={[{ options: tierOptions }]}
+          value={[tier]}
+          emptyValue="all"
+          onChange={(v) => setTier((v[0] ?? 'all') as typeof tier)}
+          open={openPipe === 'tier'}
+          onOpenChange={pipeOpenHandler('tier')}
         />
+        {ADDABLE.map((f) => (
+          <FilterPipe
+            key={f}
+            name={f}
+            label={filterLabels[f]}
+            sections={f === 'skills' ? [{ options: skillOptions }] : groupSections[f]}
+            value={filterValues[f]}
+            onChange={filterSetters[f]}
+            multiple
+            open={openPipe === f}
+            onOpenChange={pipeOpenHandler(f)}
+            onRemove={() => removeFilter(f)}
+            removeLabel={m.filterRemove}
+            searchPlaceholder={f === 'family' || f === 'model' ? m.filterFind : undefined}
+            nothingLabel={m.filterNothing}
+            hidden={!onBar(f)}
+          />
+        ))}
+        <div ref={addRef} className={cn('relative shrink-0', notOnBar.length === 0 && 'hidden')} data-filter-add="">
+          <button
+            type="button"
+            className={toolbarIconBtnClass}
+            aria-haspopup="menu"
+            aria-expanded={openPipe === 'add'}
+            aria-label={m.filterAdd}
+            title={m.filterAdd}
+            onClick={() => setOpenPipe((cur) => (cur === 'add' ? null : 'add'))}
+          >
+            <Plus size={16} />
+          </button>
+          {openPipe === 'add' && (
+            <ul
+              role="menu"
+              className="absolute left-0 top-[calc(100%+0.35rem)] z-40 w-max min-w-[12rem] rounded-md border border-[oklch(var(--border))] bg-[oklch(var(--card))] p-1 shadow-lg"
+            >
+              {notOnBar.map((f) => (
+                <li key={f} role="none">
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="flex w-full cursor-pointer items-center rounded-sm px-2.5 py-2 text-left text-sm text-[oklch(var(--foreground))] transition hover:bg-[oklch(var(--accent))]"
+                    onClick={() => addFilter(f)}
+                  >
+                    {filterLabels[f]}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <button
+          type="button"
+          className={cn(
+            'h-9 shrink-0 cursor-pointer rounded-md px-3 text-sm text-[oklch(var(--foreground))] transition hover:bg-[oklch(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(var(--brand)/0.35)]',
+            !isDirty && 'hidden',
+          )}
+          data-filter-reset=""
+          onClick={resetFilters}
+        >
+          {m.filterReset}
+        </button>
         <div ref={sortRef} className="relative shrink-0">
           <button
             type="button"
@@ -446,9 +574,16 @@ export function ResultsExplorer({
         </div>
       </div>
 
-      <p className={cn('rsb-empty text-[oklch(var(--foreground))]', filtered.length > 0 && 'hidden')}>
-        {m.empty}
-      </p>
+      <div className={cn('rsb-empty space-y-3 text-[oklch(var(--foreground))]', filtered.length > 0 && 'hidden')}>
+        <p>{m.empty}</p>
+        <button
+          type="button"
+          className="h-9 cursor-pointer rounded-md border border-[oklch(var(--border))] bg-[oklch(var(--card))] px-3 text-sm transition hover:bg-[oklch(var(--accent))]"
+          onClick={resetFilters}
+        >
+          {m.filterResetAll}
+        </button>
+      </div>
       {/* Both views are always rendered; html[data-view] picks one (set before paint). */}
       <div className={cn('rsb-results', filtered.length === 0 && 'hidden')}>
         <div className="rsb-table flex min-w-0 w-full max-w-full flex-col">
