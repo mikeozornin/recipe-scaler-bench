@@ -3041,5 +3041,28 @@
       "mobile": "paper__qoder__hungerg-max__mobile@2x.png",
       "promo": "paper__qoder__hungerg-max__promo@2x.png"
     }
+  },
+  {
+    "id": "paper-pi-amazon-ergo-xhigh",
+    "tool": "paper",
+    "agent": "Pi",
+    "model": "Amazon Ergo",
+    "reasoning": "xhigh",
+    "skills": [],
+    "runDate": "2026-12-01",
+    "time": "8 min 26 s",
+    "tokens": "7.87M",
+    "cost": "$0.95",
+    "tier": "mid",
+    "comment": {
+      "ru": "Впечатляюще для первого релиза, имхо чуть не хватает до fancy, но прямо на границе, может даже попадает. На момент написания комментария я еще не знаю цену.",
+      "en": "Impressive for a first release. In my opinion it falls a little short of fancy, but it's right on the border and may even make it. At the time of writing this comment I don't yet know the price."
+    },
+    "images": {
+      "all": "paper__pi__amazon-ergo-xhigh__all@2x.png",
+      "desktop": "paper__pi__amazon-ergo-xhigh__desktop@2x.png",
+      "mobile": "paper__pi__amazon-ergo-xhigh__mobile@2x.png",
+      "promo": "paper__pi__amazon-ergo-xhigh__promo@2x.png"
+    }
   }
 ]

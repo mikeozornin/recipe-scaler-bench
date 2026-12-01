@@ -175,6 +175,11 @@ const MODEL_RELEASE_DATES: Record<string, string> = {
   'gigachat4-708b-a41b': '2026-11-26',
   'gigachat 4': '2026-11-26',
   gigachat4: '2026-11-26',
+
+  // Amazon (aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock — "Amazon Ergo open weight
+  // foundation model is now available on Amazon Bedrock", 1 Dec 2026; openrouter.ai listing amazon/ergo-1.0 same day)
+  'amazon ergo 1.0': '2026-12-01',
+  'amazon ergo': '2026-12-01',
 };
 
 /** Keys sorted longest-first so more specific families win. */

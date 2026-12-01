@@ -98,6 +98,8 @@ const MODEL_GROUPS: Record<string, [family: string, lab: string]> = {
   'Nemotron 3 Ultra': ['Nemotron', 'NVIDIA'],
   'Ling 3.1 Flash': ['Ling', 'Ant Group'],
   'Step 5 Preview Free*': ['Step', 'StepFun'],
+
+  'Amazon Ergo': ['Ergo', 'Amazon'],
 };
 
 export type ModelGroups = Record<GroupKind, string>;
