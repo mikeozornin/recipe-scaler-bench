@@ -11,3 +11,9 @@
 - Experiment tests models × agents: Claude Code, Codex, Cursor, OpenCode, Kilo Code, Antigravity
 - Screen sizes: desktop 1400px, mobile 375px, promo 1400px
 - Pregenerated images for illustrations at adjacent directory `design with ai-tmp`
+
+## Deployment
+
+- Deploy the site only via the script from the repo root: `./deploy.sh` (build + rsync + verify; wraps the local-only `site/ansible/deploy-files.yml`). `./deploy.sh --skip-build` redeploys the existing `dist/` without rebuilding.
+- Do not deploy with manual rsync/ssh — the playbook is the single source of truth.
+- Live URL after deploy: https://mikeozornin.ru/recipe-scaler-bench/
