@@ -3064,5 +3064,28 @@
       "mobile": "paper__pi__amazon-ergo-xhigh__mobile@2x.png",
       "promo": "paper__pi__amazon-ergo-xhigh__promo@2x.png"
     }
+  },
+  {
+    "id": "paper-opencode-subq-savant-1-4-max",
+    "tool": "paper",
+    "agent": "OpenCode",
+    "model": "SubQ Savant 1.4 Max",
+    "reasoning": "max",
+    "skills": [],
+    "runDate": "2026-12-06",
+    "time": "53 min 20 s",
+    "tokens": "76.54M",
+    "cost": null,
+    "tier": "mid",
+    "comment": {
+      "ru": "Неожиданно хорошо, я не ожидал такого. Думал это пока суперстранная модель, нужная только для 4M контекста. Цену не знаю, но вроде обещали недорого.",
+      "en": "Unexpectedly good — I didn’t expect that. I thought this was still a super-weird model, only useful for its 4M context. Don’t know the price, but they promised it would be cheap."
+    },
+    "images": {
+      "all": "paper__opencode__subq-savant-1.4-max__all@2x.png",
+      "desktop": "paper__opencode__subq-savant-1.4-max__desktop@2x.png",
+      "mobile": "paper__opencode__subq-savant-1.4-max__mobile@2x.png",
+      "promo": "paper__opencode__subq-savant-1.4-max__promo@2x.png"
+    }
   }
 ]

@@ -108,6 +108,10 @@ const MODEL_RELEASE_DATES: Record<string, string> = {
   // NVIDIA
   'nemotron 3 ultra': '2026-06-04',
 
+  // SubQ (docs.subq.ai/using-the-api/release-notes)
+  'subq savant 1.4': '2026-11-11', // Savant 1.4 (ex SubQ Preview) entered early access
+  'savant 1.4': '2026-11-11',
+
   // Tencent
   'hy4 flash': '2026-11-16', // hy.tencent.ai/research/hy4-flash — Introducing Hy4 flash
   'hy4 preview': '2026-08-28',
