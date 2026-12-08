@@ -136,6 +136,8 @@ const MODEL_RELEASE_DATES: Record<string, string> = {
   'muse wonder': '2026-10-12', // about.fb.com/news/2026/10/introducing-muse-wonder-models
   'muse spark 1.3': '2026-09-02', // research.meta.ai/blog/introducing-muse-spark-1-3
   'muse spark': '2026-09-02',
+  'muse ember 1.1': '2026-12-08', // openrouter.ai listing (meta/muse-ember-1.1:free); no vendor announce found
+  'muse ember': '2026-11-09', // Ember 1.0 release (models.dev / openrouter.ai listing)
 
   // Vercel (vercel.com/changelog)
   'pixel-canary': '2026-09-25', // vercel.com/changelog/pixel-canary-is-now-available-in-stealth-for-free-on-ai-gateway

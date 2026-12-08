@@ -7,7 +7,7 @@ Create new screens:
 3. A recipe screen interface for mobile. You need to design a recipe screen. Screen width: 375px.
 
 # Where to create it and expected result 
-Where to create: https://app.paper.design/file/01M96CE8JKTA9PSWF1EY1E2PBT/p-1-0
+Where to create: https://app.paper.design/file/01M9BC4FJSGC0BW294D388VRP9/Pa1
 
 If the mockups are long, you can make a tall frame/artboard/layout. You do not have to fit standard screen proportions.
 

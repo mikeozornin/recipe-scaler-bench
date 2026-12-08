@@ -3087,5 +3087,28 @@
       "mobile": "paper__opencode__subq-savant-1.4-max__mobile@2x.png",
       "promo": "paper__opencode__subq-savant-1.4-max__promo@2x.png"
     }
+  },
+  {
+    "id": "paper-pi-muse-ember-1.1-xhigh",
+    "tool": "paper",
+    "agent": "Pi",
+    "model": "Muse Ember 1.1",
+    "reasoning": "xhigh",
+    "skills": [],
+    "runDate": "2026-12-08",
+    "time": "7 min 46 s",
+    "tokens": "4.87M",
+    "cost": null,
+    "tier": "mid",
+    "comment": {
+      "ru": "Модель вроде мелкая, дешевле луны и хайку. Результат: грязновато и мусорновато, классный текст, вкуса не хватает (цвета, например, некрасивые). Концепцию desktop ui не понял. Очень быстро, как будто съел мало токенов (еще не считал). Для мелкой дешевой модели, имхо, очень достойный результат.",
+      "en": "Seems like a small model, cheaper than Luna and Haiku. Result: a bit messy and cluttered, great copy, lacking taste (the colors, for example, are ugly). I didn’t get the desktop UI concept. Very fast, as if it ate few tokens (haven’t counted yet). For a small cheap model, in my opinion, a very decent result."
+    },
+    "images": {
+      "all": "paper__pi__muse-ember-1.1-xhigh__all@2x.png",
+      "desktop": "paper__pi__muse-ember-1.1-xhigh__desktop@2x.png",
+      "mobile": "paper__pi__muse-ember-1.1-xhigh__mobile@2x.png",
+      "promo": "paper__pi__muse-ember-1.1-xhigh__promo@2x.png"
+    }
   }
 ]
