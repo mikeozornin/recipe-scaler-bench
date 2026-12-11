@@ -3124,8 +3124,8 @@
     "cost": null,
     "tier": "fancy",
     "comment": {
-      "ru": "Астра 6.3 принесла в бенч новое, такого дизайна по стилю еще не было. Я думаю, что под нужным руководством модель способна очень на многое. Классный текст, его не больно читать. Не очень рад, что для десктопа выбран не тот экран.",
-      "en": "Astra 6.3 brought something new to the benchmark. We haven’t seen this design style before. I think the model can do a lot with the right guidance. Great copy that’s easy to read. I’m not too happy that it chose the wrong screen for desktop."
+      "ru": "Астра 6.3 принесла в бенч новое, такого дизайна по стилю еще не было. Я думаю, что под нужным руководством модель способна очень на многое. Классный текст, его не больно читать. Не очень рад, что для десктопа выбран не тот экран. Очень эффективна, ~17% 5h квоты на plus",
+      "en": "Astra 6.3 brought something new to the benchmark. We haven’t seen this design style before. I think the model can do a lot with the right guidance. Great copy that’s easy to read. I’m not too happy that it chose the wrong screen for desktop. Very efficient, using ~17% of the 5-hour quota on Plus."
     },
     "images": {
       "all": "openpencil__codex__gpt-6.3-astra-xhigh__all@2x.png",
