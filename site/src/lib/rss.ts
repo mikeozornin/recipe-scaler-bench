@@ -28,6 +28,7 @@ function toolLabel(run: Run, locale: Locale): string {
   if (run.tool === 'paper') return m.toolPaper;
   if (run.tool === 'figma') return m.toolFigma;
   if (run.tool === 'html') return m.toolHtml;
+  if (run.tool === 'openpencil') return m.toolOpenPencil;
   return m.toolPen;
 }
 

@@ -170,6 +170,7 @@ export function kpis(list: Run[] = runs) {
     figma: list.filter((r) => r.tool === 'figma').length,
     html: list.filter((r) => r.tool === 'html').length,
     pen: list.filter((r) => r.tool === 'pen').length,
+    openpencil: list.filter((r) => r.tool === 'openpencil').length,
   };
 }
 

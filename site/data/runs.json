@@ -3110,5 +3110,28 @@
       "mobile": "paper__pi__muse-ember-1.1-xhigh__mobile@2x.png",
       "promo": "paper__pi__muse-ember-1.1-xhigh__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-codex-gpt-6-3-astra-xhigh",
+    "tool": "openpencil",
+    "agent": "Codex",
+    "model": "GPT 6.3 Astra",
+    "reasoning": "xhigh",
+    "skills": [],
+    "runDate": "2026-12-11",
+    "time": "15 min 3 s",
+    "tokens": "3.87M",
+    "cost": null,
+    "tier": "fancy",
+    "comment": {
+      "ru": "Астра 6.3 принесла в бенч новое, такого дизайна по стилю еще не было. Я думаю, что под нужным руководством модель способна очень на многое. Классный текст, его не больно читать. Не очень рад, что для десктопа выбран не тот экран.",
+      "en": "Astra 6.3 brought something new to the benchmark. We haven’t seen this design style before. I think the model can do a lot with the right guidance. Great copy that’s easy to read. I’m not too happy that it chose the wrong screen for desktop."
+    },
+    "images": {
+      "all": "openpencil__codex__gpt-6.3-astra-xhigh__all@2x.png",
+      "desktop": "openpencil__codex__gpt-6.3-astra-xhigh__desktop@2x.png",
+      "mobile": "openpencil__codex__gpt-6.3-astra-xhigh__mobile@2x.png",
+      "promo": "openpencil__codex__gpt-6.3-astra-xhigh__promo@2x.png"
+    }
   }
 ]

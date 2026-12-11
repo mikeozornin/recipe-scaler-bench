@@ -30,6 +30,8 @@ const MODEL_RELEASE_DATES: Record<string, string> = {
   'gpt 5.5': '2026-04-24',
   'gpt 5.6 sol': '2026-07-09',
   'gpt 5.6': '2026-07-09',
+  'gpt 6.3 astra': '2026-12-11', // openai.com/index/introducing-gpt-6-3-astra/
+  'gpt-6.3 astra': '2026-12-11',
   'gpt 6.2 astra': '2026-11-17',
   'gpt-6.2 astra': '2026-11-17',
   'gpt 6.2 sol': '2026-11-17', // openai.com/index/introducing-gpt-6-2-astra-sol/
