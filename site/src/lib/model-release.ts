@@ -100,6 +100,8 @@ const MODEL_RELEASE_DATES: Record<string, string> = {
   'mimo v2.5': '2026-04-22',
 
   // MiniMax
+  'minimax m4': '2026-12-03', // github.com/MiniMax-AI/MiniMax-M4 + arXiv 2612.11484, 3 Dec 2026; openrouter.ai listing
+  'minimax-m4': '2026-12-03',
   'minimax 2.7': '2026-03-18',
   'minimax m2.7': '2026-03-18',
   'minimax m3.1 flash': '2026-10-19', // minimax.io/blog/minimax-m31f — M3.1 Flash announce

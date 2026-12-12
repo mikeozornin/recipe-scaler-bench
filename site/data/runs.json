@@ -3133,5 +3133,28 @@
       "mobile": "openpencil__codex__gpt-6.3-astra-xhigh__mobile@2x.png",
       "promo": "openpencil__codex__gpt-6.3-astra-xhigh__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-pi-minimax-m4-xhigh",
+    "tool": "openpencil",
+    "agent": "Pi",
+    "model": "MiniMax M4",
+    "reasoning": "xhigh",
+    "skills": [],
+    "runDate": "2026-12-13",
+    "time": "31 min 39 s",
+    "tokens": "8.36M",
+    "cost": "$0.76",
+    "tier": "mid",
+    "comment": {
+      "ru": "Графически слабовато, структура лучше, десктоп выбран не тот. В целом неплохо для открытой модели. Цену не знаю пока. Время может быть не очень актуально, были проблемы с интернетом какие-то.",
+      "en": "Visually a bit weak, the structure is better, and the wrong screen was chosen for desktop. Overall not bad for an open model. I don’t know the price yet. The time may not be very accurate — there were some internet problems."
+    },
+    "images": {
+      "all": "openpencil__pi__minimax-m4-xhigh__all@2x.png",
+      "desktop": "openpencil__pi__minimax-m4-xhigh__desktop@2x.png",
+      "mobile": "openpencil__pi__minimax-m4-xhigh__mobile@2x.png",
+      "promo": "openpencil__pi__minimax-m4-xhigh__promo@2x.png"
+    }
   }
 ]
