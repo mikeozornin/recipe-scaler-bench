@@ -69,6 +69,8 @@ const MODEL_RELEASE_DATES: Record<string, string> = {
   'glm 5.1': '2026-04-07',
 
   // DeepSeek
+  'deepseek 4.1 1214': '2026-12-14', // user-confirmed release date (2026-12-14)
+  'deepseek 4.1': '2026-12-14',
   'deepseek v4.1 flash 1017': '2026-10-17', // 1017 snapshot, user-confirmed release date
   'deepseek v4.1 flash': '2026-09-10', // deepseek.com/news/deepseek-v4-1-flash
   'deepseek v4 pro': '2026-04-24',
