@@ -1,8 +1,13 @@
+import type { Run } from './types';
+import { baseModel, modelGroups } from './model-groups';
+
 /**
  * Model release dates (YYYY-MM-DD) for sorting runs by model age.
  * Prefer official announce dates; OpenRouter listing date as fallback.
  * Keys are lowercase substrings matched against the run's model string
  * (longest key wins). Unknown / router modes return null → sorted last.
+ * Every run model needs a date unless it is a Stealth model or in UNDATED_MODELS,
+ * otherwise the build fails (see assertRunsDated).
  */
 const MODEL_RELEASE_DATES: Record<string, string> = {
   // Anthropic (Wikipedia / Anthropic)
@@ -69,6 +74,7 @@ const MODEL_RELEASE_DATES: Record<string, string> = {
   'glm 5.1': '2026-04-07',
 
   // DeepSeek
+  'deepseek v4.1 flash 1214': '2026-12-14',
   'deepseek 4.1 1214': '2026-12-14', // user-confirmed release date (2026-12-14)
   'deepseek 4.1': '2026-12-14',
   'deepseek v4.1 flash 1017': '2026-10-17', // 1017 snapshot, user-confirmed release date
@@ -92,6 +98,7 @@ const MODEL_RELEASE_DATES: Record<string, string> = {
   'kimi 2.6': '2026-04-20',
   'kimi k2.6': '2026-04-20',
   'kimi k3': '2026-07-16',
+  'kimi k3.1 pro': '2026-10-23',
   'kimi 3.1 pro': '2026-10-23', // kimi.com/docs/kimi-code/whats-new — K3.1 Pro Series launch
   'kimi 3.1': '2026-10-23',
 
@@ -224,6 +231,24 @@ export function getModelReleaseDate(model: string): string | null {
     if (n.includes(key)) return MODEL_RELEASE_DATES[key];
   }
   return null;
+}
+
+/** Router modes with no model release behind them. Stealth models are allowed without a date too. */
+const UNDATED_MODELS = new Set(['Auto', 'Default']);
+
+/** Fails the build when a run's model has no release date, so model-age sorting stays honest. */
+export function assertRunsDated(list: Pick<Run, 'id' | 'model'>[]): void {
+  const missing = list.filter((r) => {
+    if (getModelReleaseDate(r.model)) return false;
+    return !UNDATED_MODELS.has(baseModel(r.model)) && modelGroups(r.model).lab !== 'Stealth';
+  });
+  if (missing.length) {
+    const lines = missing.map((r) => `  ${r.id}: "${r.model}"`).join('\n');
+    throw new Error(
+      `Models without release date in MODEL_RELEASE_DATES (site/src/lib/model-release.ts):\n${lines}\n` +
+        'Add a lowercase key with the YYYY-MM-DD announce date (OpenRouter listing as fallback).',
+    );
+  }
 }
 
 /** Epoch ms for compare; null → sorted last. */

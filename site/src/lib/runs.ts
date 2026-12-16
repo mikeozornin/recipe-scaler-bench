@@ -1,6 +1,7 @@
 import runsData from '../../data/runs.json';
 import imageManifest from '../../data/images-manifest.json';
-import { getModelReleaseDate } from './model-release';
+import { assertRunsDated, getModelReleaseDate } from './model-release';
+import { assertRunsGrouped } from './model-groups';
 import type { Locale, QualityTier, Run } from './types';
 
 /** Format a YYYY-MM-DD date for display. Empty if missing. */
@@ -23,6 +24,8 @@ export function formatModelReleaseDate(model: string, locale: Locale): string {
 }
 
 export const runs = runsData as Run[];
+assertRunsGrouped(runs);
+assertRunsDated(runs);
 
 /** «Opus 5.5, xhigh + Frontend Design» — model, reasoning and skills in one label. */
 export function runLabel(run: Pick<Run, 'model' | 'reasoning' | 'skills'>): string {

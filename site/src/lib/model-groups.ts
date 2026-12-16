@@ -14,8 +14,8 @@ export function baseModel(model: string): string {
 }
 
 /**
- * Family and lab per base model. A model missing here (stealth models, router modes)
- * is its own family and its own lab.
+ * Family and lab per base model. Every run model must be here or in UNGROUPED_MODELS,
+ * otherwise the build fails (see assertRunsGrouped).
  */
 const MODEL_GROUPS: Record<string, [family: string, lab: string]> = {
   'Opus 4.6': ['Opus', 'Anthropic'],
@@ -39,12 +39,13 @@ const MODEL_GROUPS: Record<string, [family: string, lab: string]> = {
   'GPT 6.2 Sol': ['GPT Sol', 'OpenAI'],
   'GPT 6 Astra': ['GPT Astra', 'OpenAI'],
   'GPT 6.2 Astra': ['GPT Astra', 'OpenAI'],
+  'GPT 6.3 Astra': ['GPT Astra', 'OpenAI'],
   'GPT 6 Luna': ['GPT Luna', 'OpenAI'],
   'GPT 6.1 Terra': ['GPT Terra', 'OpenAI'],
 
-  'Gemini 3.1 Pro': ['Gemini Pro', 'Google'],
-  'Gemini 3.5 Flash': ['Gemini Flash', 'Google'],
-  'Gemini 3.8 Flash': ['Gemini Flash', 'Google'],
+  'Gemini 3.1 Pro': ['Gemini 3.x', 'Google'],
+  'Gemini 3.5 Flash': ['Gemini 3.x', 'Google'],
+  'Gemini 3.8 Flash': ['Gemini 3.x', 'Google'],
   'Gemini 4 Argon': ['Gemini 4', 'Google'],
   'Gemini 4 Hydrogen': ['Gemini 4', 'Google'],
   'Gemini 4 Neon': ['Gemini 4', 'Google'],
@@ -58,25 +59,28 @@ const MODEL_GROUPS: Record<string, [family: string, lab: string]> = {
   'DeepSeek V4 Pro': ['DeepSeek Pro', 'DeepSeek'],
   'DeepSeek V4.1 Flash': ['DeepSeek Flash', 'DeepSeek'],
   'DeepSeek V4.1 Flash 1017': ['DeepSeek Flash', 'DeepSeek'],
+  'DeepSeek V4.1 Flash 1214': ['DeepSeek Flash', 'DeepSeek'],
 
   'Grok 4.3': ['Grok', 'xAI'],
   'Grok 4.5': ['Grok', 'xAI'],
   'Grok 4.6': ['Grok', 'xAI'],
   'Grok 4.7': ['Grok', 'xAI'],
   'Grok Build 0.1': ['Grok Build', 'xAI'],
+  'Some model': ['Some model', 'xAI'],
 
-  'Kimi 2.6': ['Kimi', 'Moonshot AI'],
-  'Kimi 2.8': ['Kimi', 'Moonshot AI'],
-  'Kimi 3.1 Pro': ['Kimi', 'Moonshot AI'],
-  'Kimi K3': ['Kimi', 'Moonshot AI'],
+  'Kimi 2.6': ['Kimi 2.x', 'Moonshot AI'],
+  'Kimi 2.8': ['Kimi 2.x', 'Moonshot AI'],
+  'Kimi K3': ['Kimi K3.x', 'Moonshot AI'],
+  'Kimi K3.1 Pro': ['Kimi K3.x', 'Moonshot AI'],
 
-  'Qwen 3.5 397': ['Qwen', 'Alibaba'],
-  'Qwen 3.6 Max Preview': ['Qwen Max', 'Alibaba'],
-  'Qwen 3.7 Max Preview': ['Qwen Max', 'Alibaba'],
-  'Qwen 4 Max Preview': ['Qwen Max', 'Alibaba'],
+  'Qwen 3.5 397': ['Qwen (Big model)', 'Alibaba'],
+  'Qwen 3.6 Max Preview': ['Qwen (Big model)', 'Alibaba'],
+  'Qwen 3.7 Max Preview': ['Qwen (Big model)', 'Alibaba'],
+  'Qwen 4 Max Preview': ['Qwen (Big model)', 'Alibaba'],
 
-  'MiniMax 2.7': ['MiniMax', 'MiniMax'],
-  'MiniMax M3': ['MiniMax', 'MiniMax'],
+  'MiniMax 2.7': ['MiniMax (Big model)', 'MiniMax'],
+  'MiniMax M3': ['MiniMax (Big model)', 'MiniMax'],
+  'MiniMax M4': ['MiniMax (Big model)', 'MiniMax'],
   'MiniMax M3.1 Flash': ['MiniMax Flash', 'MiniMax'],
 
   'MiMo V2.5 Pro': ['MiMo', 'Xiaomi'],
@@ -84,7 +88,7 @@ const MODEL_GROUPS: Record<string, [family: string, lab: string]> = {
 
   'Hy3 preview': ['Hy', 'Tencent'],
   'Hy4': ['Hy', 'Tencent'],
-  'hy4 preview': ['Hy', 'Tencent'],
+  'Hy4 preview': ['Hy', 'Tencent'],
   'Hy4 Flash': ['Hy Flash', 'Tencent'],
 
   'LongCat 2.0': ['LongCat', 'Meituan'],
@@ -92,6 +96,7 @@ const MODEL_GROUPS: Record<string, [family: string, lab: string]> = {
 
   'Composer 2': ['Composer', 'Cursor'],
   'Composer 2.5': ['Composer', 'Cursor'],
+  Auto: ['Auto', 'Cursor'],
 
   'GigaChat4-708B-A41B': ['GigaChat', 'Sber'],
   'Mistral Large 4': ['Mistral Large', 'Mistral AI'],
@@ -100,7 +105,43 @@ const MODEL_GROUPS: Record<string, [family: string, lab: string]> = {
   'Step 5 Preview Free*': ['Step', 'StepFun'],
 
   'Amazon Ergo': ['Ergo', 'Amazon'],
+
+  'Muse Spark 1.3 Free*': ['Muse Spark', 'Meta'],
+  'Muse Wonder Max*': ['Muse Wonder', 'Meta'],
+  'Muse Ember 1.1': ['Muse Ember', 'Meta'],
+
+  'Inkling 2 Mini': ['Inkling', 'Thinking Machines'],
+  'Inkling 2 Small': ['Inkling', 'Thinking Machines'],
+
+  'SubQ Savant 1.4 Max': ['Savant', 'SubQ'],
+
+  // Stealth models: one lab, each model is its own family.
+  'Beam Max*': ['Beam Max*', 'Stealth'],
+  'Cat Jam*': ['Cat Jam*', 'Stealth'],
+  Flint: ['Flint', 'Stealth'],
+  'HungerG Max': ['HungerG Max', 'Stealth'],
+  'Pixel Canary': ['Pixel Canary', 'Stealth'],
+  'Space Bunny Alpha': ['Space Bunny Alpha', 'Stealth'],
+  'Tidepool Alpha*': ['Tidepool Alpha*', 'Stealth'],
 };
+
+/** Router modes with no known model behind them: they stay their own lab, family and model. */
+const UNGROUPED_MODELS = new Set(['Default']);
+
+/** Fails the build when a run's model has no lab / family, so breadcrumbs never lose levels. */
+export function assertRunsGrouped(list: Pick<Run, 'id' | 'model'>[]): void {
+  const missing = list.filter((r) => {
+    const m = baseModel(r.model);
+    return !(m in MODEL_GROUPS) && !UNGROUPED_MODELS.has(m);
+  });
+  if (missing.length) {
+    const lines = missing.map((r) => `  ${r.id}: "${baseModel(r.model)}"`).join('\n');
+    throw new Error(
+      `Models without lab / family in MODEL_GROUPS (site/src/lib/model-groups.ts):\n${lines}\n` +
+        'Add each as [family, lab]; stealth models go to lab "Stealth" with the model name as family.',
+    );
+  }
+}
 
 export type ModelGroups = Record<GroupKind, string>;
 
@@ -133,21 +174,16 @@ export function groupOptionsByLab(list: Run[], kind: Exclude<GroupKind, 'lab'>):
 }
 
 /**
- * Breadcrumb groups for a run, widest first: lab › family › model. A wider group that
- * holds exactly the same runs as the narrower one is dropped (stealth models collapse
- * to a single crumb).
+ * Breadcrumb groups for a run, widest first: lab › family › model. A wider group named
+ * the same as the narrower one is dropped (Stealth › Flint, unmapped models collapse to
+ * a single crumb).
  */
-export function runGroupCrumbs(run: Run, list: Run[]): { kind: GroupKind; key: string }[] {
-  const out: { kind: GroupKind; key: string; ids: string }[] = [];
+export function runGroupCrumbs(run: Pick<Run, 'model'>): { kind: GroupKind; key: string }[] {
+  const out: { kind: GroupKind; key: string }[] = [];
   for (const kind of ['model', 'family', 'lab'] as GroupKind[]) {
     const key = groupKey(run, kind);
-    const ids = list
-      .filter((r) => groupKey(r, kind) === key)
-      .map((r) => r.id)
-      .sort()
-      .join();
-    if (out.length && out[out.length - 1].ids === ids) continue;
-    out.push({ kind, key, ids });
+    if (out.length && out[out.length - 1].key === key) continue;
+    out.push({ kind, key });
   }
-  return out.reverse().map(({ kind, key }) => ({ kind, key }));
+  return out.reverse();
 }
