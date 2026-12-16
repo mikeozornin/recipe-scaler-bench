@@ -108,7 +108,7 @@ const MODEL_GROUPS: Record<string, [family: string, lab: string]> = {
 
   'Muse Spark 1.3 Free*': ['Muse Spark', 'Meta'],
   'Muse Wonder Max*': ['Muse Wonder', 'Meta'],
-  'Muse Ember 1.1': ['Muse Ember', 'Meta'],
+  'Muse Ember 1.1*': ['Muse Ember', 'Meta'],
 
   'Inkling 2 Mini': ['Inkling', 'Thinking Machines'],
   'Inkling 2 Small': ['Inkling', 'Thinking Machines'],
