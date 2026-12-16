@@ -3294,5 +3294,30 @@
       "mobile": "openpencil__codex__gpt-6.3-astra-max__mobile@2x.png",
       "promo": "openpencil__codex__gpt-6.3-astra-max__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-claude-code-opus-5-5-xhigh-reduktura-skill",
+    "tool": "openpencil",
+    "agent": "Claude Code",
+    "model": "Opus 5.5",
+    "reasoning": "xhigh",
+    "skills": [
+      "Reduktura"
+    ],
+    "runDate": "2026-12-17",
+    "time": "1 h 22 min",
+    "tokens": "62.98M",
+    "cost": "$20.71",
+    "tier": "fancy",
+    "comment": {
+      "ru": "Это была проверка скилла. Штош, это лучший скилл из тех, что проверяли. Мне не нравится выбор цвета, но верстка крепкая, очевидно лучше, чем без. Очень долго, была долгая валидация своего же решения.",
+      "en": "This was a skill test. Well, this is the best skill of the ones we’ve tested. I don’t like the color choice, but the layout is solid, clearly better than without it. Very slow: it spent a long time validating its own solution."
+    },
+    "images": {
+      "all": "openpencil__claude-code__opus-5.5-xhigh-reduktura-skill__all@2x.png",
+      "desktop": "openpencil__claude-code__opus-5.5-xhigh-reduktura-skill__desktop@2x.png",
+      "mobile": "openpencil__claude-code__opus-5.5-xhigh-reduktura-skill__mobile@2x.png",
+      "promo": "openpencil__claude-code__opus-5.5-xhigh-reduktura-skill__promo@2x.png"
+    }
   }
 ]
