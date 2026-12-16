@@ -3179,5 +3179,28 @@
       "mobile": "openpencil__pi__deepseek-4.1-1214-high__mobile@2x.png",
       "promo": "openpencil__pi__deepseek-4.1-1214-high__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-dsh-deepseek-4-1-1214-max",
+    "tool": "openpencil",
+    "agent": "DSH",
+    "model": "DeepSeek V4.1 Flash 1214",
+    "reasoning": "max",
+    "skills": [],
+    "runDate": "2026-12-16",
+    "time": "16 min 55 s",
+    "tokens": "25.80M",
+    "cost": null,
+    "tier": "fancy",
+    "comment": {
+      "ru": "Впечатляюще дешево, неожиданно лучше, чем я ждал.",
+      "en": "Impressively cheap, unexpectedly better than I expected."
+    },
+    "images": {
+      "all": "openpencil__dsh__deepseek-4.1-1214-max__all@2x.png",
+      "desktop": "openpencil__dsh__deepseek-4.1-1214-max__desktop@2x.png",
+      "mobile": "openpencil__dsh__deepseek-4.1-1214-max__mobile@2x.png",
+      "promo": "openpencil__dsh__deepseek-4.1-1214-max__promo@2x.png"
+    }
   }
 ]
