@@ -3202,5 +3202,28 @@
       "mobile": "openpencil__dsh__deepseek-4.1-1214-max__mobile@2x.png",
       "promo": "openpencil__dsh__deepseek-4.1-1214-max__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-pi-deepseek-4-1-1214-max",
+    "tool": "openpencil",
+    "agent": "Pi",
+    "model": "DeepSeek V4.1 Flash 1214",
+    "reasoning": "max",
+    "skills": [],
+    "runDate": "2026-12-16",
+    "time": "5 min 10 s",
+    "tokens": "5.15M",
+    "cost": "$0.07",
+    "tier": "mid",
+    "comment": {
+      "ru": "Это проверка промта из твиттера. Какой-то чувак говорил, что дипсику поможет не тратить лишнего, а качество не упадет. Опять в интернете обманули, получается. Стало хуже безусловно.",
+      "en": "This was a test of a prompt from Twitter. Some guy said it would help DeepSeek spend less without losing quality. So the internet lied to me again. It’s definitely worse."
+    },
+    "images": {
+      "all": "openpencil__pi__deepseek-4.1-1214-max__all@2x.png",
+      "desktop": "openpencil__pi__deepseek-4.1-1214-max__desktop@2x.png",
+      "mobile": "openpencil__pi__deepseek-4.1-1214-max__mobile@2x.png",
+      "promo": "openpencil__pi__deepseek-4.1-1214-max__promo@2x.png"
+    }
   }
 ]
