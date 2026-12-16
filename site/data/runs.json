@@ -3296,13 +3296,13 @@
     }
   },
   {
-    "id": "openpencil-claude-code-opus-5-5-xhigh-reduktura-skill",
+    "id": "openpencil-claude-code-opus-5-5-xhigh-redaktura-skill",
     "tool": "openpencil",
     "agent": "Claude Code",
     "model": "Opus 5.5",
     "reasoning": "xhigh",
     "skills": [
-      "Reduktura"
+      "Redaktura"
     ],
     "runDate": "2026-12-17",
     "time": "1 h 22 min",
@@ -3314,10 +3314,10 @@
       "en": "This was a skill test. Well, this is the best skill of the ones we’ve tested. I don’t like the color choice, but the layout is solid, clearly better than without it. Very slow: it spent a long time validating its own solution."
     },
     "images": {
-      "all": "openpencil__claude-code__opus-5.5-xhigh-reduktura-skill__all@2x.png",
-      "desktop": "openpencil__claude-code__opus-5.5-xhigh-reduktura-skill__desktop@2x.png",
-      "mobile": "openpencil__claude-code__opus-5.5-xhigh-reduktura-skill__mobile@2x.png",
-      "promo": "openpencil__claude-code__opus-5.5-xhigh-reduktura-skill__promo@2x.png"
+      "all": "openpencil__claude-code__opus-5.5-xhigh-redaktura-skill__all@2x.png",
+      "desktop": "openpencil__claude-code__opus-5.5-xhigh-redaktura-skill__desktop@2x.png",
+      "mobile": "openpencil__claude-code__opus-5.5-xhigh-redaktura-skill__mobile@2x.png",
+      "promo": "openpencil__claude-code__opus-5.5-xhigh-redaktura-skill__promo@2x.png"
     }
   }
 ]
