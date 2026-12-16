@@ -3156,5 +3156,28 @@
       "mobile": "openpencil__pi__minimax-m4-xhigh__mobile@2x.png",
       "promo": "openpencil__pi__minimax-m4-xhigh__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-pi-deepseek-4-1-1214-high",
+    "tool": "openpencil",
+    "agent": "Pi",
+    "model": "Deepseek 4.1 1214",
+    "reasoning": "high",
+    "skills": [],
+    "runDate": "2026-12-14",
+    "time": "19 min 11 s",
+    "tokens": "11.49M",
+    "cost": "$0.23",
+    "tier": "fancy",
+    "comment": {
+      "ru": "Впечатляюще дешево, неожиданно лучше, чем я ждал.",
+      "en": "Impressively cheap, unexpectedly better than I expected."
+    },
+    "images": {
+      "all": "openpencil__pi__deepseek-4.1-1214-high__all@2x.png",
+      "desktop": "openpencil__pi__deepseek-4.1-1214-high__desktop@2x.png",
+      "mobile": "openpencil__pi__deepseek-4.1-1214-high__mobile@2x.png",
+      "promo": "openpencil__pi__deepseek-4.1-1214-high__promo@2x.png"
+    }
   }
 ]
