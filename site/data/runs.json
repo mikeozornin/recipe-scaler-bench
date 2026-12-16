@@ -3216,8 +3216,8 @@
     "cost": "$0.07",
     "tier": "mid",
     "comment": {
-      "ru": "Это проверка промта из твиттера. Какой-то чувак говорил, что дипсику поможет не тратить лишнего, а качество не упадет. Опять в интернете обманули, получается. Стало хуже безусловно.",
-      "en": "This was a test of a prompt from Twitter. Some guy said it would help DeepSeek spend less without losing quality. So the internet lied to me again. It’s definitely worse."
+      "ru": "Это проверка промта из твиттера. Какой-то чувак говорил, что дипсику поможет не тратить лишнего, а качество не упадет. Опять в интернете обманули, получается. Стало хуже безусловно.\n\nСам промт:\nMinimize thinking tokens. Reason only as much as necessary. Do not loop, re-evaluate correct ideas, or generate long theoretical discussions. Prefer action and verification over endless deliberation. Be concise in both thinking and final response.",
+      "en": "This was a test of a prompt from Twitter. Some guy said it would help DeepSeek spend less without losing quality. So the internet lied to me again. It’s definitely worse.\n\nThe prompt itself:\nMinimize thinking tokens. Reason only as much as necessary. Do not loop, re-evaluate correct ideas, or generate long theoretical discussions. Prefer action and verification over endless deliberation. Be concise in both thinking and final response."
     },
     "images": {
       "all": "openpencil__pi__deepseek-4.1-1214-max__all@2x.png",
