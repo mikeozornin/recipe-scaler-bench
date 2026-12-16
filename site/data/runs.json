@@ -3225,5 +3225,28 @@
       "mobile": "openpencil__pi__deepseek-4.1-1214-max__mobile@2x.png",
       "promo": "openpencil__pi__deepseek-4.1-1214-max__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-codex-gpt-6-3-astra-ultra",
+    "tool": "openpencil",
+    "agent": "Codex",
+    "model": "GPT 6.3 Astra",
+    "reasoning": "ultra",
+    "skills": [],
+    "runDate": "2026-12-16",
+    "time": "15 min 27 s",
+    "tokens": "4.92M",
+    "cost": null,
+    "tier": "mid",
+    "comment": {
+      "ru": "Чот я ничего не понял, почему ультра настолько хуже xhigh?",
+      "en": "I don’t get it. Why is ultra so much worse than xhigh?"
+    },
+    "images": {
+      "all": "openpencil__codex__gpt-6.3-astra-ultra__all@2x.png",
+      "desktop": "openpencil__codex__gpt-6.3-astra-ultra__desktop@2x.png",
+      "mobile": "openpencil__codex__gpt-6.3-astra-ultra__mobile@2x.png",
+      "promo": "openpencil__codex__gpt-6.3-astra-ultra__promo@2x.png"
+    }
   }
 ]
