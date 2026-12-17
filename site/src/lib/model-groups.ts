@@ -100,6 +100,7 @@ const MODEL_GROUPS: Record<string, [family: string, lab: string]> = {
 
   'GigaChat4-708B-A41B': ['GigaChat', 'Sber'],
   'Mistral Large 4': ['Mistral Large', 'Mistral AI'],
+  'Mistral 5 Flash': ['Mistral 5', 'Mistral AI'],
   'Nemotron 3 Ultra': ['Nemotron', 'NVIDIA'],
   'Ling 3.1 Flash': ['Ling', 'Ant Group'],
   'Step 5 Preview Free*': ['Step', 'StepFun'],

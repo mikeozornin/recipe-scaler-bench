@@ -174,6 +174,8 @@ const MODEL_RELEASE_DATES: Record<string, string> = {
   'step 5': '2026-09-16',
 
   // Mistral (mistral.ai announce; marktechpost.com/2026/10/06 — public preview)
+  'mistral 5 flash': '2026-12-17', // legal.mistral.ai/ai-governance/models/mistral-5-flash/
+  'mistral 5': '2026-12-17',
   'mistral large 4': '2026-10-06',
   'mistral-large-4': '2026-10-06',
 
