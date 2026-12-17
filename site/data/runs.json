@@ -3469,5 +3469,30 @@
       "mobile": "openpencil__pi__glm-5.4-max-redaktura-skill__mobile@2x.png",
       "promo": "openpencil__pi__glm-5.4-max-redaktura-skill__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-codex-gpt-6-3-astra-xhigh-redaktura-skill-2",
+    "tool": "openpencil",
+    "agent": "Codex",
+    "model": "GPT 6.3 Astra",
+    "reasoning": "xhigh",
+    "skills": [
+      "Redaktura"
+    ],
+    "runDate": "2026-12-17",
+    "time": "23 min 33 s",
+    "tokens": "13.17M",
+    "cost": null,
+    "tier": "fancy",
+    "comment": {
+      "ru": "Что-то астра слабо подчиняется скиллам, или экономит. Как будто останавливается слишком рано.",
+      "en": "Astra seems to follow skills loosely, or maybe it’s trying to save tokens. It feels like it stops too early."
+    },
+    "images": {
+      "all": "openpencil__codex__gpt-6.3-astra-xhigh-redaktura-skill-2__all@2x.png",
+      "desktop": "openpencil__codex__gpt-6.3-astra-xhigh-redaktura-skill-2__desktop@2x.png",
+      "mobile": "openpencil__codex__gpt-6.3-astra-xhigh-redaktura-skill-2__mobile@2x.png",
+      "promo": "openpencil__codex__gpt-6.3-astra-xhigh-redaktura-skill-2__promo@2x.png"
+    }
   }
 ]
