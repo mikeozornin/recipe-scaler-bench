@@ -3344,5 +3344,30 @@
       "mobile": "openpencil__codex__gpt-6.3-astra-high-redaktura-skill__mobile@2x.png",
       "promo": "openpencil__codex__gpt-6.3-astra-high-redaktura-skill__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-pi-deepseek-4-1-flash-1214-redaktura-skill",
+    "tool": "openpencil",
+    "agent": "Pi",
+    "model": "DeepSeek V4.1 Flash 1214",
+    "reasoning": "max",
+    "skills": [
+      "Redaktura"
+    ],
+    "runDate": "2026-12-17",
+    "time": "1 h 6 min",
+    "tokens": "39.01M",
+    "cost": "$0.53",
+    "tier": "fancy",
+    "comment": {
+      "ru": "Скилл тоже помог промостранице. Верстка простая, но надежная.",
+      "en": "The skill helped the promo page too. The layout is simple but reliable."
+    },
+    "images": {
+      "all": "openpencil__pi__deepseek-4.1-flash-1214-redaktura-skill__all@2x.png",
+      "desktop": "openpencil__pi__deepseek-4.1-flash-1214-redaktura-skill__desktop@2x.png",
+      "mobile": "openpencil__pi__deepseek-4.1-flash-1214-redaktura-skill__mobile@2x.png",
+      "promo": "openpencil__pi__deepseek-4.1-flash-1214-redaktura-skill__promo@2x.png"
+    }
   }
 ]
