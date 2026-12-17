@@ -3444,5 +3444,30 @@
       "mobile": "openpencil__claude-code__haiku-5.5-max-redaktura-skill__mobile@2x.png",
       "promo": "openpencil__claude-code__haiku-5.5-max-redaktura-skill__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-pi-glm-5-4-max-redaktura-skill",
+    "tool": "openpencil",
+    "agent": "Pi",
+    "model": "GLM 5.4",
+    "reasoning": "max",
+    "skills": [
+      "Redaktura"
+    ],
+    "runDate": "2026-12-17",
+    "time": null,
+    "tokens": "57.70M",
+    "cost": null,
+    "tier": "weak",
+    "comment": {
+      "ru": "Верстка стала квадратно-гнездовой совсем. Я не знаю, что с моделью, потому что она показывала себя как две разных модели на high и max. Но тем не менее, оба результаты были получше как будто.",
+      "en": "The layout became completely grid-like, everything in neat little boxes. I don't know what's up with this model — on high and max it behaved like two different models. Still, both results seem better with the skill."
+    },
+    "images": {
+      "all": "openpencil__pi__glm-5.4-max-redaktura-skill__all@2x.png",
+      "desktop": "openpencil__pi__glm-5.4-max-redaktura-skill__desktop@2x.png",
+      "mobile": "openpencil__pi__glm-5.4-max-redaktura-skill__mobile@2x.png",
+      "promo": "openpencil__pi__glm-5.4-max-redaktura-skill__promo@2x.png"
+    }
   }
 ]
