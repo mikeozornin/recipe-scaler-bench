@@ -3540,5 +3540,28 @@
       "mobile": "openpencil__pi__mistral-5-nano-max__mobile@2x.png",
       "promo": "openpencil__pi__mistral-5-nano-max__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-codex-gpt-6-3-astra-persistent",
+    "tool": "openpencil",
+    "agent": "Codex",
+    "model": "GPT 6.3 Astra",
+    "reasoning": "persistent",
+    "skills": [],
+    "runDate": "2026-12-18",
+    "time": "29 min 39 s",
+    "tokens": "10.07M",
+    "cost": null,
+    "tier": "fancy",
+    "comment": {
+      "ru": "Ну Астра 6.3, да. Нет разницы с меньшими уровнями ризонинга.",
+      "en": "Yep, that’s Astra 6.3. I see no difference compared with lower reasoning levels."
+    },
+    "images": {
+      "all": "openpencil__codex__gpt-6.3-astra-persistent__all@2x.png",
+      "desktop": "openpencil__codex__gpt-6.3-astra-persistent__desktop@2x.png",
+      "mobile": "openpencil__codex__gpt-6.3-astra-persistent__mobile@2x.png",
+      "promo": "openpencil__codex__gpt-6.3-astra-persistent__promo@2x.png"
+    }
   }
 ]
