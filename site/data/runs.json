@@ -3394,5 +3394,30 @@
       "mobile": "openpencil__antigravity__gemini-4-neon-high-redaktura-skill__mobile@2x.png",
       "promo": "openpencil__antigravity__gemini-4-neon-high-redaktura-skill__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-claude-code-fable-5-2-high-redaktura-skill",
+    "tool": "openpencil",
+    "agent": "Claude Code",
+    "model": "Fable 5.2",
+    "reasoning": "high",
+    "skills": [
+      "Redaktura"
+    ],
+    "runDate": "2026-12-17",
+    "time": "24 min 46 s",
+    "tokens": "18.80M",
+    "cost": "$13.76",
+    "tier": "fancy",
+    "comment": {
+      "ru": "Верстка стала крепче, но и проще. Hero-секция странноватая.",
+      "en": "The layout got sturdier, but also simpler. The hero section is a bit odd."
+    },
+    "images": {
+      "all": "openpencil__claude-code__fable-5.2-high-redaktura-skill__all@2x.png",
+      "desktop": "openpencil__claude-code__fable-5.2-high-redaktura-skill__desktop@2x.png",
+      "mobile": "openpencil__claude-code__fable-5.2-high-redaktura-skill__mobile@2x.png",
+      "promo": "openpencil__claude-code__fable-5.2-high-redaktura-skill__promo@2x.png"
+    }
   }
 ]
