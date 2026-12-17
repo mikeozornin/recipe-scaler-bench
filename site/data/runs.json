@@ -3369,5 +3369,30 @@
       "mobile": "openpencil__pi__deepseek-4.1-flash-1214-redaktura-skill__mobile@2x.png",
       "promo": "openpencil__pi__deepseek-4.1-flash-1214-redaktura-skill__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-antigravity-gemini-4-neon-high-redaktura-skill",
+    "tool": "openpencil",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "reasoning": "high",
+    "skills": [
+      "Redaktura"
+    ],
+    "runDate": "2026-12-17",
+    "time": "17 min 23 s",
+    "tokens": "8.03M",
+    "cost": null,
+    "tier": "mid",
+    "comment": {
+      "ru": "Скилл помог промостранице. Верстка простая, но надежная. Меньше мусора, чище, понятней.",
+      "en": "The skill helped the promo page. The layout is simple but reliable. Less clutter, cleaner, clearer."
+    },
+    "images": {
+      "all": "openpencil__antigravity__gemini-4-neon-high-redaktura-skill__all@2x.png",
+      "desktop": "openpencil__antigravity__gemini-4-neon-high-redaktura-skill__desktop@2x.png",
+      "mobile": "openpencil__antigravity__gemini-4-neon-high-redaktura-skill__mobile@2x.png",
+      "promo": "openpencil__antigravity__gemini-4-neon-high-redaktura-skill__promo@2x.png"
+    }
   }
 ]
