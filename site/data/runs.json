@@ -3419,5 +3419,30 @@
       "mobile": "openpencil__claude-code__fable-5.2-high-redaktura-skill__mobile@2x.png",
       "promo": "openpencil__claude-code__fable-5.2-high-redaktura-skill__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-claude-code-haiku-5-5-max-redaktura-skill",
+    "tool": "openpencil",
+    "agent": "Claude Code",
+    "model": "Haiku 5.5",
+    "reasoning": "max",
+    "skills": [
+      "Redaktura"
+    ],
+    "runDate": "2026-12-17",
+    "time": "27 min 20 s",
+    "tokens": "31.60M",
+    "cost": "$2.77",
+    "tier": "weak",
+    "comment": {
+      "ru": "Стало хуже, чем без скилла. Было не очень хорошо, но и стало-то не лучше. Десктоп и мобилка испортились совсем.",
+      "en": "It got worse than without the skill. It was not very good before, and now it's not better either. Desktop and mobile got completely broken."
+    },
+    "images": {
+      "all": "openpencil__claude-code__haiku-5.5-max-redaktura-skill__all@2x.png",
+      "desktop": "openpencil__claude-code__haiku-5.5-max-redaktura-skill__desktop@2x.png",
+      "mobile": "openpencil__claude-code__haiku-5.5-max-redaktura-skill__mobile@2x.png",
+      "promo": "openpencil__claude-code__haiku-5.5-max-redaktura-skill__promo@2x.png"
+    }
   }
 ]
