@@ -7,11 +7,11 @@ Create new screens:
 3. A recipe screen interface for mobile. You need to design a recipe screen. Screen width: 375px.
 
 # Where to create it and expected result 
-Where to create: https://app.paper.design/file/01M9BC4FJSGC0BW294D388VRP9/Pa1
+Where to create: openpencil file named "Pi + GLM 5.4 Max + Redaktura skill"
 
 If the mockups are long, you can make a tall frame/artboard/layout. You do not have to fit standard screen proportions.
 
-Use Paper MCP to create the design.
+Use OpenPencil MCP to create the design.
 
 Use English for the content inside the mockups.
 
