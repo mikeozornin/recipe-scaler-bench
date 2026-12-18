@@ -48,6 +48,7 @@ const MODEL_GROUPS: Record<string, [family: string, lab: string]> = {
   'Gemini 3.8 Flash': ['Gemini 3.x', 'Google'],
   'Gemini 4 Argon': ['Gemini 4', 'Google'],
   'Gemini 4 Hydrogen': ['Gemini 4', 'Google'],
+  'Gemini 4 Helium': ['Gemini 4', 'Google'],
   'Gemini 4 Neon': ['Gemini 4', 'Google'],
   'Gemini Carbon': ['Gemini 4', 'Google'],
 

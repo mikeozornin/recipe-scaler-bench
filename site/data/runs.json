@@ -3563,5 +3563,28 @@
       "mobile": "openpencil__codex__gpt-6.3-astra-persistent__mobile@2x.png",
       "promo": "openpencil__codex__gpt-6.3-astra-persistent__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-antigravity-gemini-4-helium-xhigh",
+    "tool": "openpencil",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Helium",
+    "reasoning": "xhigh",
+    "skills": [],
+    "runDate": "2026-12-19",
+    "time": "14 min 40 s",
+    "tokens": "4.81M",
+    "cost": null,
+    "tier": "mid",
+    "comment": {
+      "ru": "Очень быстро, достаточно слабо. Сравнивают себя с соннетом, но сливает по всем фронтам. Скорее всего раз в 5 дешевле. Концепцию ui понимает неплохо, но верстка слабая, очень шумно всё.",
+      "en": "Very fast, fairly weak. They compare themselves to Sonnet, but it loses across the board. Probably about 5× cheaper. Understands the UI concept decently, but the layout is weak and everything feels very noisy."
+    },
+    "images": {
+      "all": "openpencil__antigravity__gemini-4-helium-xhigh__all@2x.png",
+      "desktop": "openpencil__antigravity__gemini-4-helium-xhigh__desktop@2x.png",
+      "mobile": "openpencil__antigravity__gemini-4-helium-xhigh__mobile@2x.png",
+      "promo": "openpencil__antigravity__gemini-4-helium-xhigh__promo@2x.png"
+    }
   }
 ]
