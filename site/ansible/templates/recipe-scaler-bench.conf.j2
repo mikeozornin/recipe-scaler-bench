@@ -1,0 +1,33 @@
+# Managed by ansible — recipe-scaler-bench
+# Included from {{ nginx_site_config }}
+# Site: {{ public_url }}
+# Files: {{ deploy_path }}/
+
+location = /recipe-scaler-bench {
+    return 301 /recipe-scaler-bench/;
+}
+
+# Hashed assets — served immutable forever (filename changes on content change).
+# `expires off` cancels the inherited `expires -1` from the parent server block
+# (which would otherwise emit Cache-Control: no-cache). Only our add_header below
+# emits a Cache-Control header.
+location ^~ {{ url_path }}_astro/ {
+    root {{ deploy_path | dirname }};
+    expires off;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    try_files $uri =404;
+}
+
+location ^~ {{ url_path }}images/ {
+    root {{ deploy_path | dirname }};
+    expires off;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    try_files $uri =404;
+}
+
+# HTML and everything else — default caching (revalidate each request).
+location ^~ {{ url_path }} {
+    root {{ deploy_path | dirname }};
+    index index.html;
+    try_files $uri $uri/ =404;
+}

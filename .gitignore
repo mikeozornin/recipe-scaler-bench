@@ -21,8 +21,6 @@ move-folder.sh
 .claude/
 .cursor/
 
-# Deployment / infra (private — not for public repo)
-site/ansible/
 
 # Kilo Code local config
 kilo.json

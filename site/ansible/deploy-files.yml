@@ -1,0 +1,178 @@
+---
+# Build (optional) and deploy static files only — no nginx changes.
+#
+#   cd site/ansible && ansible-playbook deploy-files.yml
+#   cd site/ansible && ansible-playbook deploy-files.yml -e skip_build=true
+#
+- name: Deploy recipe-scaler-bench static files
+  hosts: server
+  become: true
+  vars:
+    skip_build: false
+    live_checks:
+      - { url: "", name: index.html, file: index.html }
+      - { url: rss.xml, name: rss.xml, file: rss.xml }
+      - { url: en/rss.xml, name: en-rss.xml, file: en/rss.xml }
+  tasks:
+    - name: Build site locally (prepare-images + astro build)
+      when: not (skip_build | bool)
+      command: npm run build
+      args:
+        chdir: "{{ playbook_dir }}/.."
+      delegate_to: localhost
+      become: false
+      run_once: true
+      changed_when: true
+
+    - name: Check local dist exists
+      stat:
+        path: "{{ local_dist }}/index.html"
+      delegate_to: localhost
+      become: false
+      run_once: true
+      register: dist_index
+
+    - name: Check local RSS feeds exist
+      stat:
+        path: "{{ local_dist }}/{{ item }}"
+      loop:
+        - rss.xml
+        - en/rss.xml
+      delegate_to: localhost
+      become: false
+      run_once: true
+      register: dist_rss
+
+    - name: Fail if dist is missing
+      fail:
+        msg: >-
+          {{ local_dist }}/index.html not found.
+          Run: cd site && npm run build
+          or omit -e skip_build=true
+      when: not dist_index.stat.exists
+      delegate_to: localhost
+      become: false
+      run_once: true
+
+    - name: Fail if local RSS feeds are missing
+      fail:
+        msg: >-
+          Required RSS feeds are missing from {{ local_dist }}.
+          Run: cd site && npm run build
+          or omit -e skip_build=true
+      when:
+        - dist_index.stat.exists
+        - dist_rss.results | selectattr('stat.exists', 'equalto', false) | list | length > 0
+      delegate_to: localhost
+      become: false
+      run_once: true
+
+    - name: Ensure deploy directory exists
+      file:
+        path: "{{ deploy_path }}"
+        state: directory
+        owner: "{{ deploy_owner }}"
+        group: "{{ deploy_group }}"
+        mode: "0755"
+
+    - name: Sync dist to server
+      synchronize:
+        src: "{{ local_dist }}/"
+        dest: "{{ deploy_path }}/"
+        delete: true
+
+    - name: Set ownership on deploy path
+      file:
+        path: "{{ deploy_path }}"
+        owner: "{{ deploy_owner }}"
+        group: "{{ deploy_group }}"
+        recurse: true
+
+    - name: Verify remote index.html
+      stat:
+        path: "{{ deploy_path }}/index.html"
+      register: remote_index
+
+    - name: Fail if remote index missing
+      fail:
+        msg: "Deploy failed: {{ deploy_path }}/index.html not found"
+      when: not remote_index.stat.exists
+
+    - name: Verify remote RSS feeds
+      stat:
+        path: "{{ deploy_path }}/{{ item }}"
+      loop:
+        - rss.xml
+        - en/rss.xml
+      register: remote_rss
+
+    - name: Fail if remote RSS feeds are missing
+      fail:
+        msg: >-
+          Deploy failed: required RSS feeds are missing from {{ deploy_path }}:
+          {{ remote_rss.results | selectattr('stat.exists', 'equalto', false) | map(attribute='item') | join(', ') }}
+      when: remote_rss.results | selectattr('stat.exists', 'equalto', false) | list | length > 0
+
+    # Status codes alone can't catch nginx serving a different directory:
+    # compare what the public URL returns with what we just built.
+    - name: Create temp dir for live copies
+      tempfile:
+        state: directory
+        suffix: rsb-live
+      register: live_tmp
+      delegate_to: localhost
+      become: false
+      run_once: true
+
+    - name: Fetch live files
+      get_url:
+        url: "{{ public_url }}{{ item.url }}"
+        dest: "{{ live_tmp.path }}/{{ item.name }}"
+        force: true
+        validate_certs: true
+      loop: "{{ live_checks }}"
+      loop_control:
+        label: "{{ item.file }}"
+      register: live_files
+      delegate_to: localhost
+      become: false
+      run_once: true
+
+    - name: Checksum local build files
+      stat:
+        path: "{{ local_dist }}/{{ item.file }}"
+        checksum_algorithm: sha1
+      loop: "{{ live_checks }}"
+      loop_control:
+        label: "{{ item.file }}"
+      register: local_files
+      delegate_to: localhost
+      become: false
+      run_once: true
+
+    - name: Remove temp dir
+      file:
+        path: "{{ live_tmp.path }}"
+        state: absent
+      delegate_to: localhost
+      become: false
+      run_once: true
+
+    - name: Fail if the live site does not serve this build
+      assert:
+        that: item.0.checksum_src == item.1.stat.checksum
+        fail_msg: >-
+          {{ public_url }}{{ item.0.item.url }} does not match {{ local_dist }}/{{ item.1.item.file }}.
+          nginx is serving a different directory than {{ deploy_path }}.
+        quiet: true
+      loop: "{{ live_files.results | zip(local_files.results) | list }}"
+      loop_control:
+        label: "{{ item.0.item.url or '/' }}"
+      delegate_to: localhost
+      become: false
+      run_once: true
+
+    - name: Report deploy
+      debug:
+        msg: "Deployed to {{ deploy_path }}; {{ public_url }} serves this build (index + RSS match)."
+      run_once: true
