@@ -3609,5 +3609,28 @@
       "mobile": "openpencil__claude-code__opus-5.6-xhigh__mobile@2x.png",
       "promo": "openpencil__claude-code__opus-5.6-xhigh__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-claude-code-sonnet-5-6-xhigh",
+    "tool": "openpencil",
+    "agent": "Claude Code",
+    "model": "Sonnet 5.6",
+    "reasoning": "xhigh",
+    "skills": [],
+    "runDate": "2026-12-21",
+    "time": "10 min 46 s",
+    "tokens": "7.42M",
+    "cost": "$2.36",
+    "tier": "fancy",
+    "comment": {
+      "ru": "Чот не вау. Как будто 5.6 Opus и 5.6 Sonnet — разная база. Заметно слабее и скучней. Я бы переплатил вдвое за опус.",
+      "en": "Not exactly wow. It feels as if Opus 5.6 and Sonnet 5.6 are built on different bases. Noticeably weaker and more boring. I’d pay twice as much for Opus."
+    },
+    "images": {
+      "all": "openpencil__claude-code__sonnet-5.6-xhigh__all@2x.png",
+      "desktop": "openpencil__claude-code__sonnet-5.6-xhigh__desktop@2x.png",
+      "mobile": "openpencil__claude-code__sonnet-5.6-xhigh__mobile@2x.png",
+      "promo": "openpencil__claude-code__sonnet-5.6-xhigh__promo@2x.png"
+    }
   }
 ]

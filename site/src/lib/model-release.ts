@@ -21,6 +21,7 @@ const MODEL_RELEASE_DATES: Record<string, string> = {
   'fable 5.1': '2026-09-01', // anthropic.com — Fable 5.1 / Mythos 5.1 launch
   'fable 5.2': '2026-11-09', // release date confirmed by user in chat
   'fable 5': '2026-06-09',
+  'sonnet 5.6': '2026-12-21', // anthropic.com/claude-opus-5-6-and-sonnet-5-6
   'opus 5.6': '2026-12-21', // anthropic.com/claude-opus-5-6-and-sonnet-5-6
   'opus 5.5': '2026-09-22', // anthropic.com/claude-opus-5-5
   'opus 5': '2026-07-24',

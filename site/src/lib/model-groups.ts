@@ -26,6 +26,7 @@ const MODEL_GROUPS: Record<string, [family: string, lab: string]> = {
   'Opus 5.6': ['Opus', 'Anthropic'],
   'Sonnet 4.5': ['Sonnet', 'Anthropic'],
   'Sonnet 5.5': ['Sonnet', 'Anthropic'],
+  'Sonnet 5.6': ['Sonnet', 'Anthropic'],
   'Haiku 4.5': ['Haiku', 'Anthropic'],
   'Haiku 5.5': ['Haiku', 'Anthropic'],
   'Fable 5': ['Fable', 'Anthropic'],
