@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Check, ChevronDown, Search, X } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { matchesAllTokens, tokenizeQuery } from '../../lib/search';
+import { usePanelInViewport } from '../../lib/use-panel-in-viewport';
 export type SelectOption = { value: string; label: string };
 
 export type PipeSection = { caption?: string; options: SelectOption[] };
@@ -29,8 +30,6 @@ type Props = {
   hidden?: boolean;
 };
 
-const PANEL_WIDTH = 288;
-
 export function FilterPipe({
   name,
   label,
@@ -49,9 +48,9 @@ export function FilterPipe({
 }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+  const panelRef = usePanelInViewport<HTMLDivElement>(open);
   const listId = useId();
   const [query, setQuery] = useState('');
-  const [alignRight, setAlignRight] = useState(false);
 
   const allOptions = sections.flatMap((s) => s.options);
   const shown = allOptions.filter((o) => value.includes(o.value) && o.value !== emptyValue);
@@ -76,12 +75,8 @@ export function FilterPipe({
     };
   }, [open, onOpenChange]);
 
-  // Keep the panel inside the viewport when the pipe sits near the right edge.
   useLayoutEffect(() => {
-    if (!open || !rootRef.current) return;
-    const rect = rootRef.current.getBoundingClientRect();
-    setAlignRight(rect.left + PANEL_WIDTH > window.innerWidth - 16);
-    searchRef.current?.focus();
+    if (open) searchRef.current?.focus();
   }, [open]);
 
   const tokens = tokenizeQuery(query);
@@ -155,10 +150,8 @@ export function FilterPipe({
 
       {open && (
         <div
-          className={cn(
-            'absolute top-[calc(100%+0.35rem)] z-40 flex max-h-80 w-[18rem] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-md border border-[oklch(var(--border))] bg-[oklch(var(--card))] shadow-lg',
-            alignRight ? 'right-0' : 'left-0',
-          )}
+          ref={panelRef}
+          className="absolute left-0 top-[calc(100%+0.35rem)] z-40 flex max-h-80 w-[18rem] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-md border border-[oklch(var(--border))] bg-[oklch(var(--card))] shadow-lg"
         >
           {searchPlaceholder && (
             <label className="flex shrink-0 items-center gap-2 px-3 pt-2 pb-1 text-[oklch(var(--muted-foreground))]">

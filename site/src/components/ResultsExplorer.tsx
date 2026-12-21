@@ -18,6 +18,7 @@ import { highlightText, tokenizeQuery } from '../lib/search';
 import { PREPAINT_STYLE_ID } from '../lib/prepaint';
 import { cn } from '../lib/utils';
 import { FilterPipe, type PipeSection } from './ui/FilterPipe';
+import { usePanelInViewport } from '../lib/use-panel-in-viewport';
 import { groupOptions, groupOptionsByLab, type GroupKind } from '../lib/model-groups';
 
 export type ExplorerKpis = {
@@ -127,6 +128,8 @@ export function ResultsExplorer({
   const sentinelRef = useRef<HTMLDivElement>(null);
   const sortRef = useRef<HTMLDivElement>(null);
   const sortMenuId = useId();
+  const addMenuRef = usePanelInViewport<HTMLUListElement>(openPipe === 'add');
+  const sortMenuRef = usePanelInViewport<HTMLUListElement>(sortOpen, 'right');
 
   const searchTokens = useMemo(() => tokenizeQuery(deferredQ), [deferredQ]);
 
@@ -470,6 +473,7 @@ export function ResultsExplorer({
           </button>
           {openPipe === 'add' && (
             <ul
+              ref={addMenuRef}
               role="menu"
               className="absolute left-0 top-[calc(100%+0.35rem)] z-40 w-max min-w-[12rem] rounded-md border border-[oklch(var(--border))] bg-[oklch(var(--card))] p-1 shadow-lg"
             >
@@ -514,9 +518,10 @@ export function ResultsExplorer({
           </button>
           {sortOpen && (
             <ul
+              ref={sortMenuRef}
               id={sortMenuId}
               role="listbox"
-              className="absolute right-0 top-[calc(100%+0.35rem)] z-40 max-h-72 w-max min-w-[16rem] max-w-[calc(100vw-3rem)] overflow-auto rounded-md border border-[oklch(var(--border))] bg-[oklch(var(--card))] p-1 shadow-lg"
+              className="absolute left-0 top-[calc(100%+0.35rem)] z-40 max-h-72 w-max min-w-[16rem] max-w-[calc(100vw-3rem)] overflow-auto rounded-md border border-[oklch(var(--border))] bg-[oklch(var(--card))] p-1 shadow-lg"
             >
               {sortOptions.map((opt) => {
                 const isActive = opt.value === sort;
