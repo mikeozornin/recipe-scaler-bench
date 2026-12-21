@@ -3586,5 +3586,28 @@
       "mobile": "openpencil__antigravity__gemini-4-helium-xhigh__mobile@2x.png",
       "promo": "openpencil__antigravity__gemini-4-helium-xhigh__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-claude-code-opus-5-6-xhigh",
+    "tool": "openpencil",
+    "agent": "Claude Code",
+    "model": "Opus 5.6",
+    "reasoning": "xhigh",
+    "skills": [],
+    "runDate": "2026-12-21",
+    "time": "20 min 57 s",
+    "tokens": "8.43M",
+    "cost": "$5.81",
+    "tier": "fancy",
+    "comment": {
+      "ru": "Десктоп крупноват, конечно; неожиданное решение — рецепты прямо в сайдбаре. Промо: ну штош, неплохо для пустого промта. Не одобряю шрифт, но в целом очень неплохо. Интересно и хорошо, что много попыток демонстрации, а не просто описания.",
+      "en": "The desktop is a bit oversized, of course; putting the recipes right in the sidebar is an unexpected choice. Promo: well, not bad for an empty prompt. I don’t approve of the font, but overall it’s very decent. Interesting, and good, that there are many attempts to demonstrate rather than just describe."
+    },
+    "images": {
+      "all": "openpencil__claude-code__opus-5.6-xhigh__all@2x.png",
+      "desktop": "openpencil__claude-code__opus-5.6-xhigh__desktop@2x.png",
+      "mobile": "openpencil__claude-code__opus-5.6-xhigh__mobile@2x.png",
+      "promo": "openpencil__claude-code__opus-5.6-xhigh__promo@2x.png"
+    }
   }
 ]
