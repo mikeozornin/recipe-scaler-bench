@@ -128,6 +128,8 @@ const MODEL_RELEASE_DATES: Record<string, string> = {
   // SubQ (docs.subq.ai/using-the-api/release-notes)
   'subq savant 1.4': '2026-12-02', // public preview announce (early access was 2026-11-11)
   'savant 1.4': '2026-12-02',
+  'subq savant 1.5': '2026-12-21', // OpenRouter listing (no vendor announce yet)
+  'savant 1.5': '2026-12-21',
 
   // Tencent
   'hy4 flash': '2026-11-16', // hy.tencent.ai/research/hy4-flash — Introducing Hy4 flash

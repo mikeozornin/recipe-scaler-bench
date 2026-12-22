@@ -119,6 +119,7 @@ const MODEL_GROUPS: Record<string, [family: string, lab: string]> = {
   'Inkling 2 Small': ['Inkling', 'Thinking Machines'],
 
   'SubQ Savant 1.4 Max': ['Savant', 'SubQ'],
+  'SubQ Savant 1.5': ['Savant', 'SubQ'],
 
   // Stealth models: one lab, each model is its own family.
   'Beam Max*': ['Beam Max*', 'Stealth'],

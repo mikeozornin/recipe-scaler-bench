@@ -3632,5 +3632,28 @@
       "mobile": "openpencil__claude-code__sonnet-5.6-xhigh__mobile@2x.png",
       "promo": "openpencil__claude-code__sonnet-5.6-xhigh__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-ppi-subq-savant-1-5-xhigh",
+    "tool": "openpencil",
+    "agent": "Pi",
+    "model": "SubQ Savant 1.5",
+    "reasoning": "xhigh",
+    "skills": [],
+    "runDate": "2026-12-22",
+    "time": "36 min 32 s",
+    "tokens": "19.46M",
+    "cost": "$0.19",
+    "tier": "mid",
+    "comment": {
+      "ru": "Пока не понял смысл модели, может 4 млн контекста классно, но в дизайне пока не очень относительно лидеров, даже лидерам опенсорса проигрывает. Но им несильно. Небыстро, скорее всего много токенов, может быть недорого.",
+      "en": "I don’t yet see the point of the model — maybe the 4M context is cool, but in design it’s not yet on par with the leaders, it even loses to the open-source leaders. But not by much. Not fast, most likely a lot of tokens, maybe inexpensive."
+    },
+    "images": {
+      "all": "openpencil__ppi__subq-savant-1.5-xhigh__all@2x.png",
+      "desktop": "openpencil__ppi__subq-savant-1.5-xhigh__desktop@2x.png",
+      "mobile": "openpencil__ppi__subq-savant-1.5-xhigh__mobile@2x.png",
+      "promo": "openpencil__ppi__subq-savant-1.5-xhigh__promo@2x.png"
+    }
   }
 ]
