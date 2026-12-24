@@ -3,6 +3,10 @@
 #
 #   ./deploy.sh                 # build + rsync dist/ + verify live site
 #   ./deploy.sh --skip-build    # deploy the existing dist/ without rebuilding
+#
+# After a successful deploy, removes site/dist and the PNGs in tmp/download that
+# are byte-identical to site/data/source-png. A failed deploy keeps everything,
+# so it can be retried with --skip-build.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -21,7 +25,24 @@ fi
 cd "$ANSIBLE_DIR"
 
 if [[ "${1:-}" == "--skip-build" ]]; then
-  exec ansible-playbook deploy-files.yml -e skip_build=true
+  ansible-playbook deploy-files.yml -e skip_build=true
+else
+  ansible-playbook deploy-files.yml
 fi
 
-exec ansible-playbook deploy-files.yml
+rm -rf "$ROOT/site/dist"
+
+removed=0
+for file in "$ROOT"/tmp/download/*.png; do
+  [[ -f "$file" ]] || continue
+  name="$(basename "$file")"
+  case "$name" in
+    *-2400@2x.png) source="$ROOT/site/data/source-png/2400/$name" ;;
+    *) source="$ROOT/site/data/source-png/full/$name" ;;
+  esac
+  if cmp -s "$file" "$source"; then
+    rm "$file"
+    removed=$((removed + 1))
+  fi
+done
+echo "deploy: removed site/dist and $removed uploaded PNGs from tmp/download"

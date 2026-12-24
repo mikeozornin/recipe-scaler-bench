@@ -150,7 +150,13 @@ async function main() {
     const fullBuf = await fs.readFile(srcFull);
     const fullHash = sha1Hex(fullBuf);
     const fullHashedName = hashFileName(name, fullHash);
-    await fs.writeFile(path.join(fullOut, fullHashedName), fullBuf);
+    // Copy-on-write clone where the filesystem supports it (APFS), so the
+    // generated full PNGs take no extra disk space; plain copy elsewhere.
+    await fs.copyFile(
+      srcFull,
+      path.join(fullOut, fullHashedName),
+      fs.constants.COPYFILE_FICLONE,
+    );
     copied++;
 
     const meta = await sharp(fullBuf).metadata();
