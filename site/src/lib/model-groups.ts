@@ -75,6 +75,7 @@ const MODEL_GROUPS: Record<string, [family: string, lab: string]> = {
   'Kimi 2.8': ['Kimi 2.x', 'Moonshot AI'],
   'Kimi K3': ['Kimi K3.x', 'Moonshot AI'],
   'Kimi K3.1 Pro': ['Kimi K3.x', 'Moonshot AI'],
+  'Kimi K3.2 Flash': ['Kimi K3.x', 'Moonshot AI'],
 
   'Qwen 3.5 397': ['Qwen (Big model)', 'Alibaba'],
   'Qwen 3.6 Max Preview': ['Qwen (Big model)', 'Alibaba'],

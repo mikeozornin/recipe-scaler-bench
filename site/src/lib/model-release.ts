@@ -105,6 +105,10 @@ const MODEL_RELEASE_DATES: Record<string, string> = {
   'kimi k3.1 pro': '2026-10-23',
   'kimi 3.1 pro': '2026-10-23', // kimi.com/docs/kimi-code/whats-new — K3.1 Pro Series launch
   'kimi 3.1': '2026-10-23',
+  'kimi k3.2 flash': '2026-12-25', // OpenRouter listing (no vendor announce yet)
+  'kimi k3.2': '2026-12-25',
+  'kimi 3.2 flash': '2026-12-25',
+  'kimi 3.2': '2026-12-25',
 
   // Xiaomi
   'mimo v2.6 pro': '2026-09-21', // runtimewire / Xiaomi MiMo-V2.6 open-source

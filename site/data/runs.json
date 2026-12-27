@@ -3678,5 +3678,28 @@
       "mobile": "openpencil__pi__hy4.1-flash-high__mobile@2x.png",
       "promo": "openpencil__pi__hy4.1-flash-high__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-pi-kimi-k3.2-flash-xhigh",
+    "tool": "openpencil",
+    "agent": "Pi",
+    "model": "Kimi K3.2 Flash",
+    "reasoning": "xhigh",
+    "skills": [],
+    "runDate": "2026-12-28",
+    "time": "31 min 54 s",
+    "tokens": "9.34M",
+    "cost": "$0.33",
+    "tier": "mid",
+    "comment": {
+      "ru": "Невероятно переусложненный десктоп. Медаль за энтерпрайз продукт уходит Kimi 3.2 Flash. Но в целом терпимо, модель все же должна быть небольшая. Хотя тот же hy4.1 flash явно меньше и местами лучше.",
+      "en": "Incredibly overcomplicated desktop. The medal for enterprise software goes to Kimi 3.2 Flash. Overall it's tolerable though — the model is supposed to be small, after all. Still, hy4.1 flash is clearly smaller and better in places."
+    },
+    "images": {
+      "all": "openpencil__pi__kimi-k3.2-flash-xhigh__all@2x.png",
+      "desktop": "openpencil__pi__kimi-k3.2-flash-xhigh__desktop@2x.png",
+      "mobile": "openpencil__pi__kimi-k3.2-flash-xhigh__mobile@2x.png",
+      "promo": "openpencil__pi__kimi-k3.2-flash-xhigh__promo@2x.png"
+    }
   }
 ]
