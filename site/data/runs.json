@@ -3655,5 +3655,28 @@
       "mobile": "openpencil__ppi__subq-savant-1.5-xhigh__mobile@2x.png",
       "promo": "openpencil__ppi__subq-savant-1.5-xhigh__promo@2x.png"
     }
+  },
+  {
+    "id": "openpencil-pi-hy4.1-flash-high",
+    "tool": "openpencil",
+    "agent": "Pi",
+    "model": "Hy4.1 flash",
+    "reasoning": "high",
+    "skills": [],
+    "runDate": "2026-12-27",
+    "time": "36 min 37 s",
+    "tokens": "18.39M",
+    "cost": "$0.07",
+    "tier": "mid",
+    "comment": {
+      "ru": "Очень прилично для модели 220B, промо конечно слабое.",
+      "en": "Quite decent for a 220B model, though the promo page is admittedly weak."
+    },
+    "images": {
+      "all": "openpencil__pi__hy4.1-flash-high__all@2x.png",
+      "desktop": "openpencil__pi__hy4.1-flash-high__desktop@2x.png",
+      "mobile": "openpencil__pi__hy4.1-flash-high__mobile@2x.png",
+      "promo": "openpencil__pi__hy4.1-flash-high__promo@2x.png"
+    }
   }
 ]

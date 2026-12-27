@@ -93,6 +93,7 @@ const MODEL_GROUPS: Record<string, [family: string, lab: string]> = {
   'Hy4': ['Hy', 'Tencent'],
   'Hy4 preview': ['Hy', 'Tencent'],
   'Hy4 Flash': ['Hy Flash', 'Tencent'],
+  'Hy4.1 flash': ['Hy Flash', 'Tencent'],
 
   'LongCat 2.0': ['LongCat', 'Meituan'],
   'LongCat 2.5 Preview': ['LongCat', 'Meituan'],

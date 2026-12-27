@@ -132,6 +132,8 @@ const MODEL_RELEASE_DATES: Record<string, string> = {
   'savant 1.5': '2026-12-21',
 
   // Tencent
+  'hy4.1 flash': '2026-12-24', // OpenRouter listing (no vendor announce yet)
+  'hy4.1': '2026-12-24',
   'hy4 flash': '2026-11-16', // hy.tencent.ai/research/hy4-flash — Introducing Hy4 flash
   'hy4 preview': '2026-08-28',
   hy4: '2026-11-04',
